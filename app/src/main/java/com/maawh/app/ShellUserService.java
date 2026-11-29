@@ -530,15 +530,38 @@ public class ShellUserService extends IUserService.Stub {
                 sb.append("vd_flags=").append(VD_TIER_NAMES[tier]).append('\n');
                 mReader = ir;
                 mVdId = mVd.getDisplay().getDisplayId();
-                // 点亮虚拟屏，保证可接收输入/渲染
+                // 点亮虚拟屏：TRUSTED 虚拟屏在某些 ROM 默认电源 OFF（一加平板 2 Pro
+                // ColorOS 16 实测：requestDisplayPower 方法签名被 OEM 改没，点亮失败后
+                // SF 不为熄灭的屏合成——display/窗口都在、ImageReader 零帧、识别全瘫）。
+                // 三重尝试：①DisplayManagerGlobal.requestDisplayPower（部分 ROM 有）
+                // ②SurfaceControl.setDisplayPowerMode（SF 层直点，token 经 getDisplayIdToToken）
+                // 全部失败则日志标注 power_fail（该设备无法用虚拟屏方案）。
+                boolean powerOn = false;
+                String powerErr = "";
                 try {
                     Class<?> g = Class.forName("android.hardware.display.DisplayManagerGlobal");
                     Object inst = g.getMethod("getInstance").invoke(null);
                     g.getMethod("requestDisplayPower", int.class, boolean.class)
                         .invoke(inst, mVdId, true);
+                    powerOn = true;
                 } catch (Throwable t) {
-                    sb.append("power_err=").append(t).append('\n');
+                    powerErr = "dmg:" + t.getClass().getSimpleName();
                 }
+                if (!powerOn) {
+                    try {
+                        Class<?> sc = Class.forName("android.view.SurfaceControl");
+                        Object token = sc.getDeclaredMethod("getDisplayIdToToken", int.class)
+                            .invoke(null, mVdId);
+                        java.lang.reflect.Method setPm = sc.getDeclaredMethod("setDisplayPowerMode",
+                            token.getClass(), int.class);
+                        setPm.setAccessible(true);
+                        setPm.invoke(null, token, 2);  // DisplayPowerMode.ON
+                        powerOn = true;
+                    } catch (Throwable t) {
+                        powerErr += " sc:" + t.getClass().getSimpleName();
+                    }
+                }
+                sb.append(powerOn ? "power=on" : "power_fail(" + powerErr + ")").append('\n');
                 sb.append("vd_ok id=").append(mVdId).append(' ')
                   .append(w).append('x').append(h).append('\n');
             } else {
