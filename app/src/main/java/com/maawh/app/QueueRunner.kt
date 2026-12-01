@@ -304,6 +304,12 @@ class QueueRunner(
                                 context.getSharedPreferences("maawh_settings", Context.MODE_PRIVATE)
                                     .edit().putString("game_pkg", MaaConst.gamePkg).apply()
                                 runCatching { ShizukuShell.syncGamePackage() }
+                                // 双渠道互斥：另一渠道的游戏残留进程会占着虚拟屏干扰前台判定
+                                //（实测两个游戏进程并存时 laigu 冷启动加载页与 wuhua 残留窗口互相打架）
+                                val otherPkg =
+                                    if (MaaConst.gamePkg == MaaConst.GAME_PKG_LAIGU) MaaConst.GAME_PKG_WUHUA
+                                    else MaaConst.GAME_PKG_LAIGU
+                                runCatching { ShizukuShell.execBlocking("am", "force-stop", otherPkg) }
                             }
                             // ★ 与通用分支同款：现读清单构建 override——「启动」流程
                                 //   加了【开关】/【输入】参数后（切换账号/手机号），此前这里
