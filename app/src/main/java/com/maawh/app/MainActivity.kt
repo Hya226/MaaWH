@@ -3103,8 +3103,8 @@ class MainActivity : AppCompatActivity() {
 
     /** 游戏包名（官服/B服）的当前值描述 */
     private fun gamePkgLabel(): String = when (MaaConst.gamePkg) {
-        MaaConst.GAME_PKG_WUHUA -> "B服（${MaaConst.GAME_PKG_WUHUA}）"
-        else -> "官服（${MaaConst.GAME_PKG_LAIGU}）"
+        MaaConst.GAME_PKG_WUHUA -> "官服（${MaaConst.GAME_PKG_WUHUA}）"
+        else -> "B服（${MaaConst.GAME_PKG_LAIGU}）"
     }
 
     /** 任务设置卡：当前包名展示 */
@@ -3115,8 +3115,8 @@ class MainActivity : AppCompatActivity() {
     /** 【自定义游戏客户端包名】：官服/B服 列表，点击即切换全局（进程检测/关闭/服务端同步跟随） */
     private fun showGamePkgDialog() {
         val options = listOf(
-            "官服" to MaaConst.GAME_PKG_LAIGU,
-            "B服" to MaaConst.GAME_PKG_WUHUA
+            "官服" to MaaConst.GAME_PKG_WUHUA,
+            "B服" to MaaConst.GAME_PKG_LAIGU
         )
         val names = options.map { it.first }.toTypedArray()
         val pkgs = options.map { it.second }

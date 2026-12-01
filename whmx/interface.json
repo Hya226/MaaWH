@@ -3851,13 +3851,13 @@
     "包体": {
       "type": "chip",
       "label": "包体",
-      "default_case": "官服",
+      "default_case": "B服",
       "cases": [
         {
           "name": "B服",
           "pipeline_override": {
             "VF_启动_01": {
-              "package": "com.cipaishe.wuhua.bilibili"
+              "package": "com.cipaishe.laigu"
             }
           }
         },
@@ -3865,7 +3865,7 @@
           "name": "官服",
           "pipeline_override": {
             "VF_启动_01": {
-              "package": "com.cipaishe.laigu"
+              "package": "com.cipaishe.wuhua.bilibili"
             }
           }
         }

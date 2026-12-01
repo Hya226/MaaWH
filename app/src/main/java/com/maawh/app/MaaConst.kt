@@ -14,9 +14,9 @@ object MaaConst {
      * 《物华弥新》双渠道包名（2026-12-01 起支持官服/B服切换，设置页·任务设置；
      * 编译期常量 GAME_PKG 仅作默认值——**运行时一律读 [gamePkg]**，const 会被
      * Kotlin/Java 编译期内联，改它切不了包）。
-     * 口径（用户 12-01 确认）：官服 = com.cipaishe.laigu（现默认），
-     * B服渠道 = com.cipaishe.wuhua.bilibili。
-     * B服渠道包的虚拟屏兼容性以真机【启动】为准。
+     * 口径（用户 12-01 最终确认）：B服 = com.cipaishe.laigu（现用包），
+     * 官服 = com.cipaishe.wuhua.bilibili（旧包）。
+     * 官服包的虚拟屏兼容性以真机【启动】为准。
      */
     const val GAME_PKG_LAIGU = "com.cipaishe.laigu"
     const val GAME_PKG_WUHUA = "com.cipaishe.wuhua.bilibili"

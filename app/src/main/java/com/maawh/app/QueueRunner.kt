@@ -295,9 +295,9 @@ class QueueRunner(
                                 // ★「包体」选择（官服/B服）：运行时切全局游戏包名——进程检测/
                             // force-stop/静音/服务端游戏启动全部跟随；并写回设置页的持久化
                             when (item.selection.caseOf["包体"]) {
-                                // 口径（用户 12-01 确认）：官服 = laigu，B服渠道 = wuhua.bilibili
-                                "官服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_LAIGU
-                                "B服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_WUHUA
+                                // 口径（用户 12-01 最终确认）：B服 = laigu（现用包），官服 = wuhua.bilibili
+                                "官服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_WUHUA
+                                "B服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_LAIGU
                             }
                             if (item.selection.caseOf.containsKey("包体")) {
                                 context.getSharedPreferences("maawh_settings", Context.MODE_PRIVATE)

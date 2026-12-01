@@ -485,7 +485,7 @@ public class ShellUserService extends IUserService.Stub {
 
     /** 包名 → 启动 Activity 完整类名（两渠道包的 launcher 不同，必须配对切换） */
     private static String gameActFor(String pkg) {
-        // B服渠道包（wuhua.bilibili）用 ONESDK 启动页；官服（laigu）用视频闪屏页
+        // 官服包（wuhua.bilibili）用 ONESDK 启动页；B服（laigu）用视频闪屏页
         if ("com.cipaishe.wuhua.bilibili".equals(pkg)) {
             return "com.cipaishe.wuhua.bilibili.activity.ONESDKLaunchActivity";
         }
