@@ -281,7 +281,8 @@ object TaskPack {
         for (key in task.options) {
             val opt = manifest.option(key) ?: continue
             when (opt.type) {
-                "select", "switch" -> {
+                // chip = select 的点击态渲染变体（case 选择语义完全同构，如启动任务的「包体」）
+                "select", "switch", "chip" -> {
                     val chosen = sel.get(key, opt.defaultCase)
                     // 用户选过/存档恢复的 case 名可能已随任务包升级失效：
                     // 回退到 default_case，否则该 option 的参数会静默丢失

@@ -483,6 +483,15 @@ public class ShellUserService extends IUserService.Stub {
     /** 运行时生效的游戏包名（App 端经 AIDL setGamePackage 幂等同步；默认 B服） */
     private static volatile String GAME_PKG = MaaConst.GAME_PKG;
 
+    /** 包名 → 启动 Activity 完整类名（两渠道包的 launcher 不同，必须配对切换） */
+    private static String gameActFor(String pkg) {
+        // 官服渠道包（B服=laigu 的 VideoSplashActivity；官服=ONESDK 的启动页）
+        if ("com.cipaishe.wuhua.bilibili".equals(pkg)) {
+            return "com.cipaishe.wuhua.bilibili.activity.ONESDKLaunchActivity";
+        }
+        return MaaConst.GAME_ACT_CLS;
+    }
+
     @Override
     public synchronized String startVirtualGame() {
         StringBuilder sb = new StringBuilder();
@@ -876,7 +885,7 @@ public class ShellUserService extends IUserService.Stub {
             sb.append(ensureGameResizableCompat()).append(' ');
             runCmd("/system/bin/am", "force-stop", GAME_PKG);
             android.content.Intent intent = new android.content.Intent();
-            intent.setClassName(GAME_PKG, MaaConst.GAME_ACT_CLS);
+            intent.setClassName(GAME_PKG, gameActFor(GAME_PKG));
             // EXCLUDE_FROM_RECENTS：游戏只能活在虚拟屏里，最近任务(后台)不显示它（仿 MAA-Meow）
             intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
                 | android.content.Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
