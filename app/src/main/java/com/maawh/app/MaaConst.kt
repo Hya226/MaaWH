@@ -11,11 +11,22 @@ package com.maawh.app
 object MaaConst {
 
     /**
-     * 《物华弥新》游戏包名（Shizuku/引擎的所有命令只针对它）。
-     * 2026-10-31 全线从 B 服渠道（com.cipaishe.wuhua.bilibili / ONESDK）切到自建官服；
+     * 《物华弥新》双渠道包名（2026-12-01 起支持官服/B服切换，设置页·任务设置；
+     * 编译期常量 GAME_PKG 仅作默认值——**运行时一律读 [gamePkg]**，const 会被
+     * Kotlin/Java 编译期内联，改它切不了包）。
+     * B服 = com.cipaishe.laigu（现默认）；官服 = com.cipaishe.wuhua.bilibili。
      * 官服 APK 带梆梆加固（com.secneo.apkwrapper.AW），虚拟屏兼容性以真机【启动】为准。
      */
-    const val GAME_PKG = "com.cipaishe.laigu"
+    const val GAME_PKG_LAIGU = "com.cipaishe.laigu"
+    const val GAME_PKG_WUHUA = "com.cipaishe.wuhua.bilibili"
+    const val GAME_PKG = GAME_PKG_LAIGU
+
+    /**
+     * 运行时生效的游戏包名（App 进程与 ShellUserService 服务进程各自持有，
+     * 绑定/切换时经 AIDL setGamePackage 幂等同步）。持久化在 QueueStore.State.gamePkg。
+     */
+    @Volatile
+    var gamePkg: String = GAME_PKG_LAIGU
 
     /** 游戏 Activity 全类名（UserService 里 setClassName 用；官服 launcher = 视频闪屏页） */
     const val GAME_ACT_CLS = "com.cipaishe.laigu.VideoSplashActivity"

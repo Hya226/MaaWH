@@ -480,7 +480,8 @@ public class ShellUserService extends IUserService.Stub {
     private static final int VD_H = MaaConst.VD_H;
     private static final int VD_DPI = MaaConst.VD_DPI;
 
-    private static final String GAME_PKG = MaaConst.GAME_PKG;
+    /** 运行时生效的游戏包名（App 端经 AIDL setGamePackage 幂等同步；默认 B服） */
+    private static volatile String GAME_PKG = MaaConst.GAME_PKG;
 
     @Override
     public synchronized String startVirtualGame() {
@@ -1246,6 +1247,14 @@ public class ShellUserService extends IUserService.Stub {
             } catch (Throwable t) {
                 return new byte[0];
             }
+        }
+    }
+
+    /** 设置运行时生效的游戏包名（官服/B服切换；幂等） */
+    @Override
+    public synchronized void setGamePackage(String pkg) {
+        if (pkg != null && !pkg.isEmpty()) {
+            GAME_PKG = pkg;
         }
     }
 

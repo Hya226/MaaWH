@@ -1,5 +1,4 @@
 {
-
   "interface_version": 2,
   "name": "whmx",
   "label": "物华弥新",
@@ -78,7 +77,8 @@
       "description": "虚拟屏投游戏并收口到主页",
       "option": [
         "切换账号",
-        "手机号"
+        "手机号",
+        "包体"
       ]
     },
     {
@@ -230,7 +230,11 @@
       "group": [
         "tools"
       ],
-      "description": "【蹴鞠】分为两周，目前仅写入【蹴鞠】第一周。运行【蹴鞠】第一周相关队列需要拥有（庞贝、向日葵、李小孩项链、天王石刻、卷云金喇叭）这几位器者。"
+      "description": "目前仅写入【蹴鞠】。运行【蹴鞠】第一周（14~8天）需要：（庞贝、向日葵、李小孩项链、天王石刻、卷云金喇叭）。运行【蹴鞠】第二周（7~1天）需要：（星月夜、李小孩项链、向日葵、庞贝）",
+      "option": [
+        "【蹴鞠】第二周 7~1天",
+        "【蹴鞠】第一周 14~8天"
+      ]
     },
     {
       "name": "循环刷征集",
@@ -3787,6 +3791,83 @@
           "pipeline_type": "string",
           "description": "本次任务最多消耗的体力，达到即停；留空 = 不限制",
           "label": "刷取体力上限"
+        }
+      ]
+    },
+    "【蹴鞠】第二周 7~1天": {
+      "type": "switch",
+      "label": "【蹴鞠】第二周 7~1天",
+      "cases": [
+        {
+          "name": "Yes",
+          "pipeline_override": {
+            "VF_冬谷竞赛_252": {
+              "next": [
+                "VF_冬谷竞赛_214"
+              ]
+            }
+          }
+        },
+        {
+          "name": "No",
+          "pipeline_override": {
+            "VF_冬谷竞赛_252": {
+              "next": [
+                "VF_冬谷竞赛_309"
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "Yes"
+    },
+    "【蹴鞠】第一周 14~8天": {
+      "type": "switch",
+      "label": "【蹴鞠】第一周 14~8天",
+      "cases": [
+        {
+          "name": "Yes",
+          "pipeline_override": {
+            "VF_冬谷竞赛_213": {
+              "next": [
+                "VF_冬谷竞赛_11"
+              ]
+            }
+          }
+        },
+        {
+          "name": "No",
+          "pipeline_override": {
+            "VF_冬谷竞赛_213": {
+              "next": [
+                "VF_冬谷竞赛_252"
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "Yes"
+    },
+    "包体": {
+      "type": "select",
+      "label": "包体",
+      "default_case": "B服",
+      "cases": [
+        {
+          "name": "B服",
+          "pipeline_override": {
+            "VF_启动_01": {
+              "package": "com.cipaishe.laigu"
+            }
+          }
+        },
+        {
+          "name": "官服",
+          "pipeline_override": {
+            "VF_启动_01": {
+              "package": "com.cipaishe.wuhua.bilibili"
+            }
+          }
         }
       ]
     }

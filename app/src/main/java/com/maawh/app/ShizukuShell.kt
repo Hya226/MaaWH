@@ -619,6 +619,12 @@ object ShizukuShell {
     }
 
     /** 获取/建立 UserService 连接。 */
+    /** 把当前生效的游戏包名同步进服务进程（幂等；绑定完成钩子与启动分支调用） */
+    fun syncGamePackage() {
+        runCatching { ensureService().setGamePackage(MaaConst.gamePkg) }
+            .onFailure { report(LogLevel.WRN, "同步游戏包名失败: ${it.message}") }
+    }
+
     private fun ensureService(): IUserService {
         service?.let { if (it.asBinder().isBinderAlive) return it }
         val ctx = checkNotNull(appContext) { "ShizukuShell 未 init()" }
@@ -663,7 +669,8 @@ object ShizukuShell {
                 // v9: 帧统计改分通道（R/G/B，白与单色分得清）+ 帧流增量（45s 内有几帧，
                 //     0 = 渲染没起来，这是把"黑屏"和"渲染死"分开的决定性判据）
                 // v10: AIDL 码 19 takeGuardReport——任务结束即取回守护报告，不必跑两次
-                .version(11)
+                // v12: AIDL 码 21 setGamePackage（官服/B服切换，包名经 App 端同步进服务进程）
+                .version(12)
                 .daemon(false)
             args = a
 

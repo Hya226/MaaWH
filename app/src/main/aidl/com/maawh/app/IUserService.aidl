@@ -73,4 +73,7 @@ interface IUserService {
     // 【返回键】向虚拟屏注入 Android 按键（keycode，4=BACK）。引擎 ClickKey 动作的
     // 底层通道：KeyEvent 走与触摸同一套 setDisplayId + injectInputEvent 定向（2026-11-17）
     String injectKeyVD(int keycode) = 20;
+
+    // 设置运行时生效的游戏包名（官服/B服切换；App 端绑定/启动前幂等同步）
+    void setGamePackage(String pkg) = 21;
 }

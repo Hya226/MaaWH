@@ -43,7 +43,7 @@ class KeepAliveService : Service() {
                     // 死亡时刻之前最后一个孤儿会在 90 秒内醒来收尾清 deny
                     ShizukuShell.scheduleGameAudioRestoreGuard()
                     val top = ShizukuShell.topForegroundPkg()
-                    if (top == MaaConst.GAME_PKG) {
+                    if (top == MaaConst.gamePkg) {
                         // 游戏被用户切到物理屏前台玩：挂机静音让位（清标记 + 恢复 appops）。
                         // 让位后停掉守护（标记已清，后续轮次只会空转）；重新挂机随 keepAlive 重启
                         if (GameAudioMarker.restoreIfNeeded(applicationContext)) {

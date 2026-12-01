@@ -206,7 +206,7 @@ class QueueRunner(
         // 没标记的静音 = 永久静音。收尾按 holdGameMute 决定保持还是恢复。
         val wantMute = muteEnabled || autoMuteEnabled
         if (wantMute) {
-            GameAudioMarker.mark(context, MaaConst.GAME_PKG)
+            GameAudioMarker.mark(context, MaaConst.gamePkg)
             val ok = ShizukuShell.setGameAudioMuted(true)
             // 预埋延时恢复孤儿：任务中 App 被强杀（force-stop 无任何回调）时，
             // 死亡前最后一个孤儿在 90 秒内醒来（虚拟屏已死且 deny 挂着 → 清除）
@@ -285,14 +285,25 @@ class QueueRunner(
                             // AudioHardening 反制：闩锁跨会话存活，进虚拟屏就主动放行游戏音频
                             // （任一静音开关开着则改为确保静音——游戏本来就该被静音）
                             if (muteEnabled || autoMuteEnabled) {
-                                runCatching { GameAudioMarker.mark(context, MaaConst.GAME_PKG) }
+                                runCatching { GameAudioMarker.mark(context, MaaConst.gamePkg) }
                                 runCatching { ShizukuShell.setGameAudioMuted(true) }
                             } else {
                                 runCatching { ShizukuShell.assertGameAudioAllowed() }
                             }
                             notify { cb.onGameEnteredVd() }
                             if (ShizukuShell.syncVdMode()) {
-                                // ★ 与通用分支同款：现读清单构建 override——「启动」流程
+                                // ★「包体」选择（官服/B服）：运行时切全局游戏包名——进程检测/
+                            // force-stop/静音/服务端游戏启动全部跟随；并写回设置页的持久化
+                            when (item.selection.caseOf["包体"]) {
+                                "官服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_WUHUA
+                                "B服" -> MaaConst.gamePkg = MaaConst.GAME_PKG_LAIGU
+                            }
+                            if (item.selection.caseOf.containsKey("包体")) {
+                                context.getSharedPreferences("maawh_settings", Context.MODE_PRIVATE)
+                                    .edit().putString("game_pkg", MaaConst.gamePkg).apply()
+                                runCatching { ShizukuShell.syncGamePackage() }
+                            }
+                            // ★ 与通用分支同款：现读清单构建 override——「启动」流程
                                 //   加了【开关】/【输入】参数后（切换账号/手机号），此前这里
                                 //   硬编码 "{}"，全部参数被静默丢弃（引擎按生成物默认拓扑跑，
                                 //   开关永远默认档、expected 永远是节点占位文字，2026-11-24 实锤）
@@ -328,10 +339,10 @@ class QueueRunner(
                             }
                         } else if (item.entry == "关闭游戏" || item.name == "关闭游戏") {
                             // 关闭游戏：强杀游戏进程（放在一键长草末尾，跑完即退出游戏）
-                            cb.onLog("关闭游戏：force-stop ${MaaConst.GAME_PKG}", LogLevel.INFO)
+                            cb.onLog("关闭游戏：force-stop ${MaaConst.gamePkg}", LogLevel.INFO)
                             val wasRunning = gameAlive()
                             val cmdOk = runCatching {
-                                ShizukuShell.execBlocking("am", "force-stop", MaaConst.GAME_PKG)
+                                ShizukuShell.execBlocking("am", "force-stop", MaaConst.gamePkg)
                             }.isSuccess
                             // force-stop 是异步清理：本机游戏主进程约 1GB，实测要几秒才真正消失，
                             // 所以轮询到 10s 再下结论，别在进程还在收尾时就报失败
@@ -509,7 +520,7 @@ class QueueRunner(
             if (closeAfterEnabled && !stopRequested) {
                 // 收尾时检测：游戏还在运行才 force-stop，不在（途中已自行退出/被关）就跳过
                 if (gameAlive()) {
-                    runCatching { ShizukuShell.execBlocking("am", "force-stop", MaaConst.GAME_PKG) }
+                    runCatching { ShizukuShell.execBlocking("am", "force-stop", MaaConst.gamePkg) }
                     cb.onLog("✓ 检测到游戏仍在运行，已关闭游戏", LogLevel.INFO)
                 } else {
                     cb.onLog("游戏已不在运行，跳过关闭", LogLevel.INFO)
@@ -628,7 +639,7 @@ class QueueRunner(
                     } else if (ShizukuShell.isGameAudioMuted()) {
                         cb.onLog(
                             "⚠ 游戏静音恢复失败（Shizuku 掉线？）：游戏会暂时没声，" +
-                                "下次打开 MaaWH 会自动恢复，或执行 appops reset ${MaaConst.GAME_PKG}",
+                                "下次打开 MaaWH 会自动恢复，或执行 appops reset ${MaaConst.gamePkg}",
                             LogLevel.WRN
                         )
                     }
@@ -708,7 +719,7 @@ class QueueRunner(
             .toString(Charsets.UTF_8)
             .lineSequence()
             .map { it.trim() }
-            .filter { it.split(Regex("\\s+")).lastOrNull() == MaaConst.GAME_PKG }
+            .filter { it.split(Regex("\\s+")).lastOrNull() == MaaConst.gamePkg }
             .toList()
     } catch (e: Throwable) {
         listOf("查询失败(Shizuku 不可用)")

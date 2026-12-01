@@ -521,7 +521,7 @@ object MaaBridge {
                 val i = intent ?: ""
                 val pkg = i.substringBefore('/')
                 val act: String =
-                    if (pkg == MaaConst.GAME_PKG) {
+                    if (pkg == MaaConst.gamePkg) {
                         // 一律交服务端「确保在虚拟屏」收口，**不再在 App 侧按 pidof 判 skip**：
                         //   进程不在 → 投屏重启
                         //   进程在但被 ROM 搬到物理主屏 → moveRootTaskToDisplay 拉回

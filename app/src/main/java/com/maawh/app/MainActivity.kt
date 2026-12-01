@@ -138,6 +138,11 @@ class MainActivity : AppCompatActivity() {
 
         ShizukuShell.init(applicationContext)
         ShizukuShell.initLaunchMode(applicationContext)
+        runCatching {
+            MaaConst.gamePkg = getSharedPreferences("maawh_settings", MODE_PRIVATE)
+                .getString("game_pkg", MaaConst.GAME_PKG_LAIGU) ?: MaaConst.GAME_PKG_LAIGU
+        }
+        setupGamePkgCard()
         // ShizukuShell 内部吞掉的故障（停虚拟屏失败、注入失败等）上报到日志页
         ShizukuShell.errorHook = { level, msg -> log(msg, level) }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -155,10 +160,10 @@ class MainActivity : AppCompatActivity() {
         // 只认队列没跑——队列运行中的静音是本会话的合法状态，不能撤销。
         if (!sessionLive) {
             sessionLive = true
-            lifecycleScope.launch(Dispatchers.IO) { runCatching { selfHealGameAudio() } }
+            lifecycleScope.launch(Dispatchers.IO) { runCatching { selfHealGameAudio() }; runCatching { ShizukuShell.syncGamePackage() } }
         }
         ShizukuShell.onServiceReady = {
-            lifecycleScope.launch(Dispatchers.IO) { runCatching { selfHealGameAudio() } }
+            lifecycleScope.launch(Dispatchers.IO) { runCatching { selfHealGameAudio() }; runCatching { ShizukuShell.syncGamePackage() } }
         }
 
         // 任务日志：时间 + 级别徽标 + 颜色（TRACE 灰 / INFO 蓝 / SUCCESS 绿 / WRN 橙 / ERR 红）
@@ -326,6 +331,8 @@ class MainActivity : AppCompatActivity() {
         }
         // 【目标配置】：逐材料填目标数量（存 targets.json，智能刷材料运行时按此补齐）
         binding.btnWhTarget.setOnClickListener { showTargetDialog() }
+        // 【自定义游戏客户端包名】：官服/B服 全局切换（设置页·任务设置）
+        binding.btnWhGamePkg.setOnClickListener { showGamePkgDialog() }
         // 【仅看变化】：只显示与上次同步相比有增减的物品（对标 MAA 仓库页同名按钮）
         binding.btnWhChanged.setOnClickListener {
             warehouseShowChangedOnly = !warehouseShowChangedOnly
@@ -1063,7 +1070,7 @@ class MainActivity : AppCompatActivity() {
                 val r = ShizukuShell.startVirtualGame()
                 // 与 toggleVd 同口径：进虚拟屏即按开关应用静音（任务稍后在 run() 里还会应用一次）
                 if (muteEnabled || autoMuteEnabled) {
-                    runCatching { GameAudioMarker.mark(this@MainActivity, MaaConst.GAME_PKG) }
+                    runCatching { GameAudioMarker.mark(this@MainActivity, MaaConst.gamePkg) }
                     runCatching { ShizukuShell.setGameAudioMuted(true) }
                 } else {
                     runCatching { ShizukuShell.assertGameAudioAllowed() }
@@ -2437,7 +2444,7 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch(Dispatchers.IO) {
                 // 先落持久化标记再静音（对齐 maameow）：进程被杀后下次启动凭标记自愈
                 val ok = if (toMute) {
-                    GameAudioMarker.mark(this@MainActivity, MaaConst.GAME_PKG)
+                    GameAudioMarker.mark(this@MainActivity, MaaConst.gamePkg)
                     ShizukuShell.setGameAudioMuted(true)
                 } else {
                     GameAudioMarker.restoreIfNeeded(this@MainActivity) || !ShizukuShell.isGameAudioMuted()
@@ -2489,7 +2496,7 @@ class MainActivity : AppCompatActivity() {
                 toast("正在关闭游戏…")
                 log("快捷操作：关闭游戏")
                 lifecycleScope.launch(Dispatchers.IO) {
-                    runCatching { ShizukuShell.execBlocking("am", "force-stop", MaaConst.GAME_PKG) }
+                    runCatching { ShizukuShell.execBlocking("am", "force-stop", MaaConst.gamePkg) }
                         .onFailure { log("关闭游戏失败: ${it.message}") }
                     // 与【关闭游戏】任务同口径：虚拟屏一并关闭（清标志/收悬浮窗/停保活）
                     // 注意：clearVdPreview/setRunState 摸 View，必须回主线程执行
@@ -2566,7 +2573,7 @@ class MainActivity : AppCompatActivity() {
             log("检测到上次会话的游戏静音残留，已恢复游戏声音", LogLevel.INFO)
             val autoMute = runCatching { QueueStore.load(applicationContext)?.autoMute ?: false }.getOrDefault(false)
             if (autoMute && ShizukuShell.isVdAlive()) {
-                GameAudioMarker.mark(applicationContext, MaaConst.GAME_PKG)
+                GameAudioMarker.mark(applicationContext, MaaConst.gamePkg)
                 if (ShizukuShell.setGameAudioMuted(true)) {
                     log("已按「游戏启动后关闭游戏声音」重新静音（虚拟屏存活，游戏仍在运行）", LogLevel.INFO)
                 }
@@ -2850,7 +2857,7 @@ class MainActivity : AppCompatActivity() {
                 // 静音应用：任一开关开着 → 先落标记再 deny（autoMute 语义 = 游戏启动即静音）；
                 // 都关才走 AudioHardening 反制主动放行（闩锁跨会话存活，进虚拟屏就放行游戏音频）
                 if (muteEnabled || autoMuteEnabled) {
-                    runCatching { GameAudioMarker.mark(this@MainActivity, MaaConst.GAME_PKG) }
+                    runCatching { GameAudioMarker.mark(this@MainActivity, MaaConst.gamePkg) }
                     runCatching { ShizukuShell.setGameAudioMuted(true) }
                     runCatching { ShizukuShell.scheduleGameAudioRestoreGuard() }
                     if (autoMuteEnabled && !muteEnabled) {
@@ -3049,6 +3056,45 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+
+    /** 游戏包名（官服/B服）的当前值描述 */
+    private fun gamePkgLabel(): String = when (MaaConst.gamePkg) {
+        MaaConst.GAME_PKG_WUHUA -> "官服（${MaaConst.GAME_PKG_WUHUA}）"
+        else -> "B服（${MaaConst.GAME_PKG_LAIGU}）"
+    }
+
+    /** 任务设置卡：当前包名展示 */
+    private fun setupGamePkgCard() {
+        binding.tvGamePkgCur.text = "当前：${gamePkgLabel()}"
+    }
+
+    /** 【自定义游戏客户端包名】：官服/B服 列表，点击即切换全局（进程检测/关闭/服务端同步跟随） */
+    private fun showGamePkgDialog() {
+        val options = listOf(
+            "官服" to MaaConst.GAME_PKG_WUHUA,
+            "B服" to MaaConst.GAME_PKG_LAIGU
+        )
+        val names = options.map { it.first }.toTypedArray()
+        val pkgs = options.map { it.second }
+        val cur = pkgs.indexOf(MaaConst.gamePkg)
+        AlertDialog.Builder(this)
+            .setTitle("自定义游戏客户端包名")
+            .setSingleChoiceItems(
+                options.map { "${it.first} - ${it.second}" }.toTypedArray(),
+                if (cur >= 0) cur else 0
+            ) { d, which ->
+                val (label, pkg) = options[which]
+                MaaConst.gamePkg = pkg
+                getSharedPreferences("maawh_settings", MODE_PRIVATE).edit()
+                    .putString("game_pkg", pkg).apply()
+                setupGamePkgCard()
+                runCatching { ShizukuShell.syncGamePackage() }
+                toast("已切换：$label")
+                d.dismiss()
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
 
     /** 启动模式卡：radio 状态与说明文字（设置页） */
     private fun setupLaunchModeCard() {
