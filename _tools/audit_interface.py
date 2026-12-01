@@ -101,11 +101,13 @@ for okey, o in opt_defs.items():
             if nk not in nodes:
                 fails.append(f"option '{okey}'{where} 覆盖不存在的节点 '{nk}'")
 
-    if typ in ('select', 'switch', 'checkbox'):
+    if typ in ('select', 'switch', 'checkbox', 'chip'):
         cases = o.get('cases') or []
         if not cases:
             fails.append(f"option '{okey}'（{typ}）没有 cases")
-        if typ == 'switch':
+        # chip：select 的点击态渲染变体（MainActivity renderChipOption），校验同 select
+        typ_eff = 'select' if typ == 'chip' else typ
+        if typ_eff == 'switch':
             if len(cases) != 2:
                 fails.append(f"option '{okey}'（switch）必须恰好 2 个 case，当前 {len(cases)}")
             names = {c.get('name') for c in cases}
@@ -116,7 +118,7 @@ for okey, o in opt_defs.items():
             fails.append(f"option '{okey}' default_case '{dc}' 不在 cases 中")
         for c in cases:
             check_ov(c.get('pipeline_override'), f" case '{c.get('name')}'")
-    elif typ == 'input':
+    elif typ_eff == 'input':
         declared = {i.get('name') for i in (o.get('inputs') or [])}
         if not declared:
             fails.append(f"option '{okey}'（input）没有 inputs 声明")
@@ -126,7 +128,7 @@ for okey, o in opt_defs.items():
             if ph not in declared:
                 fails.append(f"option '{okey}' 的占位符 {{{ph}}} 未在 inputs 中声明")
         check_ov(o.get('pipeline_override'), "")
-    elif typ == 'record':
+    elif typ_eff == 'record':
         # record：宿主零 override，仅用 pipeline_override 键（记录节点 _Hit 生成名）登记映射
         ov = o.get('pipeline_override') or {}
         if not ov:
