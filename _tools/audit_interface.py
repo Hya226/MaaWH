@@ -101,12 +101,14 @@ for okey, o in opt_defs.items():
             if nk not in nodes:
                 fails.append(f"option '{okey}'{where} 覆盖不存在的节点 '{nk}'")
 
-    if typ in ('select', 'switch', 'checkbox', 'chip'):
+    # chip：select 的点击态渲染变体（MainActivity renderChipOption），校验同 select
+    # ★ typ_eff 必须定义在分支外——函数作用域内 if 块变量跨迭代存活，残值会让
+    #   input/record 分支误判（上一版踩中：input 被前一个 option 的残留 typ_eff 压进 else）
+    typ_eff = 'select' if typ == 'chip' else typ
+    if typ_eff in ('select', 'switch', 'checkbox'):
         cases = o.get('cases') or []
         if not cases:
             fails.append(f"option '{okey}'（{typ}）没有 cases")
-        # chip：select 的点击态渲染变体（MainActivity renderChipOption），校验同 select
-        typ_eff = 'select' if typ == 'chip' else typ
         if typ_eff == 'switch':
             if len(cases) != 2:
                 fails.append(f"option '{okey}'（switch）必须恰好 2 个 case，当前 {len(cases)}")
