@@ -76,9 +76,9 @@
       ],
       "description": "虚拟屏投游戏并收口到主页",
       "option": [
+        "包体",
         "切换账号",
-        "手机号",
-        "包体"
+        "手机号"
       ]
     },
     {
@@ -3849,7 +3849,7 @@
       "default_case": "Yes"
     },
     "包体": {
-      "type": "select",
+      "type": "chip",
       "label": "包体",
       "default_case": "B服",
       "cases": [

@@ -1468,6 +1468,8 @@ class MainActivity : AppCompatActivity() {
                 // 【OCR记录】的输出声明：不是可编辑参数，给行只读说明
                 // （不接住会落进 else 被当 select 渲染成空下拉）
                 "record" -> renderRecordOption(container, o)
+                // chip 按钮组（对标 maameow 客户端类型）：点击选中，选中态高亮
+                "chip" -> renderChipOption(container, item, o)
                 else -> renderSelectOption(container, item, o)
             }
         }
@@ -1507,6 +1509,48 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** select：下拉框（次数、关卡等枚举） */
+    /** chip 按钮组（对标 maameow 客户端类型）：点击选中，选中态高亮蓝底 */
+    private fun renderChipOption(parent: LinearLayout, item: TaskItem, o: TaskPack.OptionDef) {
+        val ctx = this
+        parent.addView(TextView(ctx).apply {
+            text = o.label
+            setTextColor(getColorCompat(R.color.text_secondary))
+            textSize = 12f
+            setPadding(0, dp(10), 0, dp(2))
+        })
+        val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        parent.addView(row, LinearLayout.LayoutParams(match(), ViewGroup.LayoutParams.WRAP_CONTENT))
+        val chips = ArrayList<Pair<TaskPack.CaseDef, TextView>>()
+        val restyle: () -> Unit = {
+            val cur = item.selection.get(o.key, o.defaultCase)
+            for ((c, v) in chips) {
+                val on = c.name == cur
+                v.setBackgroundResource(if (on) R.drawable.bg_chip_selected else R.drawable.bg_chip_normal)
+                v.setTextColor(getColorCompat(if (on) R.color.text_primary else R.color.text_secondary))
+            }
+        }
+        for (c in o.cases) {
+            val chip = TextView(ctx).apply {
+                text = c.label.ifBlank { c.name }
+                textSize = 13f
+                gravity = android.view.Gravity.CENTER
+                setPadding(dp(14), dp(6), dp(14), dp(6))
+                setOnClickListener {
+                    item.selection.caseOf[o.key] = c.name
+                    item.summary = summarize(item)
+                    refreshRow(item)
+                    scheduleSave()
+                    restyle()
+                }
+            }
+            chips.add(c to chip)
+            row.addView(chip, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                if (c !== o.cases.last()) marginEnd = dp(6)
+            })
+        }
+        restyle()
+    }
+
     private fun renderSelectOption(parent: LinearLayout, item: TaskItem, o: TaskPack.OptionDef) {
         val ctx = this
         val label = TextView(ctx).apply {
