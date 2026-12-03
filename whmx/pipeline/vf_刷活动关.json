@@ -2,10 +2,10 @@
     "$meta": {
         "generatedBy": "MaaWH Studio",
         "editorVersion": "2.0",
-        "generatedAt": "2026-11-26T17:15:11+08:00",
+        "generatedAt": "2026-12-03T19:46:37+08:00",
         "flowFile": "刷活动关.flow.json",
-        "flowHash": "sha256:051f88a3785cf52bc981d91aa79d5eed9900af17cfd45da9f1038db4f23ba48b",
-        "pipelineHash": "sha256:40c9d0ecd096a32c84a6f709718aba4f2435f8e5da047a5e28a613cbdaa2a428",
+        "flowHash": "sha256:742a90e229f2410045ce85128612736690d8f83490e0c7dbdcacfe5c71b16f04",
+        "pipelineHash": "sha256:cce5d80fd243d4dbb8938564412c16d842ba2f53282047548278de38310ad104",
         "frameW": 1280,
         "frameH": 720
     },
@@ -275,7 +275,7 @@
     },
     "VF_刷活动关_13_Hit": {
         "recognition": "TemplateMatch",
-        "template": "wdfh.png",
+        "template": "shyl.png",
         "threshold": 0.7,
         "action": "Click",
         "next": [
@@ -299,6 +299,12 @@
         "template": "hd2.png",
         "threshold": 0.7,
         "action": "Click",
+        "roi": [
+            1015,
+            430,
+            221,
+            99
+        ],
         "next": [
             "VF_刷活动关_17"
         ],

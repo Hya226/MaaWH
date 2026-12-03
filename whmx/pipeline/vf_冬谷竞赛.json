@@ -2,10 +2,10 @@
     "$meta": {
         "generatedBy": "MaaWH Studio",
         "editorVersion": "2.0",
-        "generatedAt": "2026-11-17T15:03:31+08:00",
+        "generatedAt": "2026-11-29T18:43:24+08:00",
         "flowFile": "冬谷竞赛.flow.json",
-        "flowHash": "sha256:ec621981628b68a53a26599661b6b7937babb5aaec241153795a6ac720acd284",
-        "pipelineHash": "sha256:dcd315fdf8c5420ddec46973e361d908d5d01d9a20b24603db3e9ea4bb5db826",
+        "flowHash": "sha256:a079459533f9d2efdc498780d73e3ab19bd18d2efa7f4f84585086780d6a62ab",
+        "pipelineHash": "sha256:743039003f5e3928c2e84b42e056daba05634248479b164b1de4810ece154d4a",
         "frameW": 1280,
         "frameH": 720
     },
@@ -806,9 +806,6 @@
             370,
             219,
             110
-        ],
-        "next": [
-            "VF_冬谷竞赛_09"
         ]
     },
     "VF_冬谷竞赛_09": {
@@ -844,7 +841,7 @@
         "post_delay": 500,
         "pre_delay": 200,
         "next": [
-            "VF_冬谷竞赛_11"
+            "VF_冬谷竞赛_213"
         ]
     },
     "VF_冬谷竞赛_11": {
@@ -3106,7 +3103,2564 @@
         ],
         "order_by": "Horizontal",
         "next": [
+            "VF_冬谷竞赛_252"
+        ]
+    },
+    "VF_冬谷竞赛_214_W": {
+        "action": "DoNothing",
+        "timeout": 10000,
+        "next": [
+            "VF_冬谷竞赛_214"
+        ]
+    },
+    "VF_冬谷竞赛_214": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_jrjs.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "timeout": 10000,
+        "roi": [
+            1053,
+            612,
+            214,
+            92
+        ],
+        "next": [
+            "VF_冬谷竞赛_215"
+        ]
+    },
+    "VF_冬谷竞赛_215": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_jrjs.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            1058,
+            607,
+            217,
+            109
+        ],
+        "pre_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_216"
+        ]
+    },
+    "VF_冬谷竞赛_216": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_216_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_217"
+        ]
+    },
+    "VF_冬谷竞赛_216_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "qz_jia.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            32,
+            244,
+            130,
+            184
+        ],
+        "next": [
+            "VF_冬谷竞赛_216"
+        ],
+        "rate_limit": 200,
+        "pre_delay": 100,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_217": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_217_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_218"
+        ]
+    },
+    "VF_冬谷竞赛_217_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "星月夜.png",
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_219"
+        ]
+    },
+    "VF_冬谷竞赛_218": {
+        "action": "Swipe",
+        "begin": [
+            1200,
+            353
+        ],
+        "end": [
+            800,
+            358
+        ],
+        "duration": 900,
+        "post_delay": 600,
+        "post_wait_freezes": 1,
+        "next": [
+            "VF_冬谷竞赛_217"
+        ]
+    },
+    "VF_冬谷竞赛_219": {
+        "recognition": "TemplateMatch",
+        "template": "星月夜.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "target_offset": [
+            0,
+            -60,
+            0,
+            0
+        ],
+        "next": [
+            "VF_冬谷竞赛_220"
+        ]
+    },
+    "VF_冬谷竞赛_220": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_220_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_221"
+        ]
+    },
+    "VF_冬谷竞赛_220_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "yanxue_juese_duigou.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            1128,
+            664,
+            125,
+            48
+        ],
+        "next": [
+            "VF_冬谷竞赛_220"
+        ],
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_221": {
+        "recognition": "OCR",
+        "expected": [
+            "开始"
+        ],
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 600,
+        "roi": [
+            1072,
+            636,
+            100,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_222"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ]
+    },
+    "VF_冬谷竞赛_222": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            679,
+            386,
+            186,
+            89
+        ],
+        "next": [
+            "VF_冬谷竞赛_223"
+        ]
+    },
+    "VF_冬谷竞赛_223": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_223_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_224_W"
+        ]
+    },
+    "VF_冬谷竞赛_223_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_222"
+        ]
+    },
+    "VF_冬谷竞赛_224_W": {
+        "action": "DoNothing",
+        "timeout": 25000,
+        "next": [
+            "VF_冬谷竞赛_224"
+        ]
+    },
+    "VF_冬谷竞赛_224": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 25000,
+        "roi": [
+            1051,
+            620,
+            229,
+            98
+        ],
+        "next": [
+            "VF_冬谷竞赛_225"
+        ]
+    },
+    "VF_冬谷竞赛_225": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.665,
+        "action": "Click",
+        "timeout": 30000,
+        "post_delay": 1500,
+        "roi": [
+            1043,
+            626,
+            229,
+            86
+        ],
+        "next": [
+            "VF_冬谷竞赛_226_W"
+        ]
+    },
+    "VF_冬谷竞赛_226_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_226"
+        ]
+    },
+    "VF_冬谷竞赛_226": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_227"
+        ]
+    },
+    "VF_冬谷竞赛_227": {
+        "action": "Click",
+        "target": [
+            1209,
+            451
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "repeat": 2,
+        "repeat_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_228"
+        ]
+    },
+    "VF_冬谷竞赛_228": {
+        "action": "Click",
+        "target": [
+            275,
+            116
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_229"
+        ]
+    },
+    "VF_冬谷竞赛_229": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_229_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_228"
+        ]
+    },
+    "VF_冬谷竞赛_229_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "red.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "roi": [
+            645,
+            388,
+            69,
+            52
+        ],
+        "next": [
+            "VF_冬谷竞赛_231"
+        ]
+    },
+    "VF_冬谷竞赛_231": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_231_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_232_W"
+        ]
+    },
+    "VF_冬谷竞赛_231_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_231"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_232_W": {
+        "action": "DoNothing",
+        "timeout": 10000,
+        "next": [
+            "VF_冬谷竞赛_232"
+        ]
+    },
+    "VF_冬谷竞赛_232": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 10000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_233"
+        ]
+    },
+    "VF_冬谷竞赛_233": {
+        "action": "DoNothing",
+        "timeout": 6000,
+        "next": [
+            "VF_冬谷竞赛_233_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_234"
+        ]
+    },
+    "VF_冬谷竞赛_233_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "dg_lj.png",
+        "threshold": 0.65,
+        "action": "Click",
+        "roi": [
+            342,
+            153,
+            90,
+            64
+        ],
+        "next": [
+            "VF_冬谷竞赛_233"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_234": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_234_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_235_W"
+        ]
+    },
+    "VF_冬谷竞赛_234_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_234"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_235_W": {
+        "action": "DoNothing",
+        "timeout": 10000,
+        "next": [
+            "VF_冬谷竞赛_235"
+        ]
+    },
+    "VF_冬谷竞赛_235": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 10000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_236"
+        ]
+    },
+    "VF_冬谷竞赛_236": {
+        "action": "Click",
+        "target": [
+            1209,
+            451
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "repeat": 2,
+        "repeat_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_237"
+        ]
+    },
+    "VF_冬谷竞赛_237": {
+        "action": "Click",
+        "target": [
+            441,
+            223
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_238"
+        ]
+    },
+    "VF_冬谷竞赛_238": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_238_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_237"
+        ]
+    },
+    "VF_冬谷竞赛_238_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_239"
+        ]
+    },
+    "VF_冬谷竞赛_239": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_239_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_240_W"
+        ]
+    },
+    "VF_冬谷竞赛_239_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_239"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_240_W": {
+        "action": "DoNothing",
+        "timeout": 10000,
+        "next": [
+            "VF_冬谷竞赛_240"
+        ]
+    },
+    "VF_冬谷竞赛_240": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 10000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_241"
+        ]
+    },
+    "VF_冬谷竞赛_241": {
+        "action": "Click",
+        "target": [
+            1211,
+            444
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_336"
+        ]
+    },
+    "VF_冬谷竞赛_336": {
+        "action": "Click",
+        "target": [
+            441,
+            228
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_337"
+        ]
+    },
+    "VF_冬谷竞赛_337": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_337_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_336"
+        ]
+    },
+    "VF_冬谷竞赛_337_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_338"
+        ]
+    },
+    "VF_冬谷竞赛_338": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_338_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_242_W"
+        ]
+    },
+    "VF_冬谷竞赛_338_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_338"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_242_W": {
+        "action": "DoNothing",
+        "timeout": 10000,
+        "next": [
+            "VF_冬谷竞赛_242"
+        ]
+    },
+    "VF_冬谷竞赛_242": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 10000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_243"
+        ]
+    },
+    "VF_冬谷竞赛_243": {
+        "action": "Click",
+        "target": [
+            501,
+            268
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_244"
+        ]
+    },
+    "VF_冬谷竞赛_244": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_244_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_243"
+        ]
+    },
+    "VF_冬谷竞赛_244_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_245"
+        ]
+    },
+    "VF_冬谷竞赛_245": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_245_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_246_W"
+        ]
+    },
+    "VF_冬谷竞赛_245_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_245"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_246_W": {
+        "action": "DoNothing",
+        "timeout": 40000,
+        "next": [
+            "VF_冬谷竞赛_246"
+        ]
+    },
+    "VF_冬谷竞赛_246": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 40000,
+        "roi": [
+            890,
+            613,
+            173,
+            76
+        ],
+        "next": [
+            "VF_冬谷竞赛_247"
+        ]
+    },
+    "VF_冬谷竞赛_247": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 5000,
+        "roi": [
+            902,
+            621,
+            150,
+            63
+        ],
+        "order_by": "Horizontal",
+        "next": [
+            "VF_冬谷竞赛_248"
+        ]
+    },
+    "VF_冬谷竞赛_248": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_248_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_249"
+        ]
+    },
+    "VF_冬谷竞赛_248_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_txlf.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "roi": [
+            443,
+            520,
+            180,
+            60
+        ],
+        "next": [
+            "VF_冬谷竞赛_250"
+        ]
+    },
+    "VF_冬谷竞赛_250": {
+        "action": "Click",
+        "target": [
+            499,
+            598
+        ],
+        "post_delay": 800,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_251"
+        ]
+    },
+    "VF_冬谷竞赛_251": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_jrjs.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            1058,
+            607,
+            217,
+            109
+        ],
+        "pre_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_253"
+        ]
+    },
+    "VF_冬谷竞赛_253": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_253_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_254"
+        ]
+    },
+    "VF_冬谷竞赛_253_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "qz_jia.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            32,
+            244,
+            130,
+            184
+        ],
+        "next": [
+            "VF_冬谷竞赛_253"
+        ],
+        "rate_limit": 200,
+        "pre_delay": 100,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_254": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_254_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_255"
+        ]
+    },
+    "VF_冬谷竞赛_254_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "李小孩项链.png",
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_256"
+        ]
+    },
+    "VF_冬谷竞赛_256": {
+        "recognition": "TemplateMatch",
+        "template": "李小孩项链.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "target_offset": [
+            0,
+            -60,
+            0,
+            0
+        ],
+        "next": [
+            "VF_冬谷竞赛_257"
+        ]
+    },
+    "VF_冬谷竞赛_257": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_257_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_258"
+        ]
+    },
+    "VF_冬谷竞赛_257_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "yanxue_juese_duigou.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            1128,
+            664,
+            125,
+            48
+        ],
+        "next": [
+            "VF_冬谷竞赛_257"
+        ],
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_258": {
+        "recognition": "OCR",
+        "expected": [
+            "开始"
+        ],
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 600,
+        "roi": [
+            1072,
+            636,
+            100,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_259"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ]
+    },
+    "VF_冬谷竞赛_259": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            679,
+            386,
+            186,
+            89
+        ],
+        "next": [
+            "VF_冬谷竞赛_260"
+        ]
+    },
+    "VF_冬谷竞赛_260": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_260_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_261_W"
+        ]
+    },
+    "VF_冬谷竞赛_260_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_259"
+        ]
+    },
+    "VF_冬谷竞赛_261_W": {
+        "action": "DoNothing",
+        "timeout": 25000,
+        "next": [
+            "VF_冬谷竞赛_261"
+        ]
+    },
+    "VF_冬谷竞赛_261": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 25000,
+        "roi": [
+            1051,
+            620,
+            229,
+            98
+        ],
+        "next": [
+            "VF_冬谷竞赛_262"
+        ]
+    },
+    "VF_冬谷竞赛_262": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.665,
+        "action": "Click",
+        "timeout": 30000,
+        "post_delay": 1500,
+        "roi": [
+            1043,
+            626,
+            229,
+            86
+        ],
+        "next": [
+            "VF_冬谷竞赛_263_W"
+        ]
+    },
+    "VF_冬谷竞赛_263_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_263"
+        ]
+    },
+    "VF_冬谷竞赛_263": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_264"
+        ]
+    },
+    "VF_冬谷竞赛_264": {
+        "action": "Click",
+        "target": [
+            1093,
+            536
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_265"
+        ]
+    },
+    "VF_冬谷竞赛_265": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_265_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_264"
+        ],
+        "max_hit": 1
+    },
+    "VF_冬谷竞赛_265_Hit": {
+        "recognition": "OCR",
+        "expected": [
+            "目标"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ],
+        "action": "DoNothing",
+        "roi": [
+            1172,
+            628,
+            61,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_266"
+        ]
+    },
+    "VF_冬谷竞赛_266": {
+        "action": "Click",
+        "target": [
+            943,
+            148
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_267"
+        ]
+    },
+    "VF_冬谷竞赛_267": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_267_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_268"
+        ]
+    },
+    "VF_冬谷竞赛_267_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_267"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_268": {
+        "action": "Click",
+        "target": [
+            1209,
+            454
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_269"
+        ]
+    },
+    "VF_冬谷竞赛_269": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_269_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_268"
+        ]
+    },
+    "VF_冬谷竞赛_269_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_270"
+        ]
+    },
+    "VF_冬谷竞赛_270": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_270_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_334"
+        ]
+    },
+    "VF_冬谷竞赛_270_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_270"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_334": {
+        "action": "DoNothing",
+        "timeout": 15000,
+        "next": [
+            "VF_冬谷竞赛_334_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_271_W"
+        ]
+    },
+    "VF_冬谷竞赛_334_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "roi": [
+            1167,
+            561,
+            77,
+            140
+        ],
+        "next": [
+            "VF_冬谷竞赛_335"
+        ]
+    },
+    "VF_冬谷竞赛_335": {
+        "action": "Click",
+        "target": [
+            1200,
+            632
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_271_W"
+        ]
+    },
+    "VF_冬谷竞赛_271_W": {
+        "action": "DoNothing",
+        "timeout": 40000,
+        "next": [
+            "VF_冬谷竞赛_271"
+        ]
+    },
+    "VF_冬谷竞赛_271": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 40000,
+        "roi": [
+            890,
+            613,
+            173,
+            76
+        ],
+        "next": [
+            "VF_冬谷竞赛_272"
+        ]
+    },
+    "VF_冬谷竞赛_272": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 5000,
+        "roi": [
+            902,
+            621,
+            150,
+            63
+        ],
+        "order_by": "Horizontal",
+        "next": [
+            "VF_冬谷竞赛_273"
+        ]
+    },
+    "VF_冬谷竞赛_273": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_273_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_274"
+        ]
+    },
+    "VF_冬谷竞赛_273_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_txlf.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "roi": [
+            757,
+            523,
+            135,
+            48
+        ],
+        "next": [
+            "VF_冬谷竞赛_275"
+        ]
+    },
+    "VF_冬谷竞赛_275": {
+        "action": "Click",
+        "target": [
+            808,
+            618
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_276"
+        ]
+    },
+    "VF_冬谷竞赛_276": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_jrjs.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            1058,
+            607,
+            217,
+            109
+        ],
+        "pre_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_277"
+        ]
+    },
+    "VF_冬谷竞赛_277": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_277_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_278"
+        ]
+    },
+    "VF_冬谷竞赛_277_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "qz_jia.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            32,
+            244,
+            130,
+            184
+        ],
+        "next": [
+            "VF_冬谷竞赛_277"
+        ],
+        "rate_limit": 200,
+        "pre_delay": 100,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_278": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_278_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_279"
+        ]
+    },
+    "VF_冬谷竞赛_278_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "向日葵.png",
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_280"
+        ]
+    },
+    "VF_冬谷竞赛_280": {
+        "recognition": "TemplateMatch",
+        "template": "向日葵.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "target_offset": [
+            0,
+            -60,
+            0,
+            0
+        ],
+        "next": [
+            "VF_冬谷竞赛_281"
+        ]
+    },
+    "VF_冬谷竞赛_281": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_281_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_282"
+        ]
+    },
+    "VF_冬谷竞赛_281_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "yanxue_juese_duigou.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            1128,
+            664,
+            125,
+            48
+        ],
+        "next": [
+            "VF_冬谷竞赛_281"
+        ],
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_282": {
+        "recognition": "OCR",
+        "expected": [
+            "开始"
+        ],
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 600,
+        "roi": [
+            1072,
+            636,
+            100,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_283"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ]
+    },
+    "VF_冬谷竞赛_283": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            679,
+            386,
+            186,
+            89
+        ],
+        "next": [
+            "VF_冬谷竞赛_284"
+        ]
+    },
+    "VF_冬谷竞赛_284": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_284_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_285_W"
+        ]
+    },
+    "VF_冬谷竞赛_284_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_283"
+        ]
+    },
+    "VF_冬谷竞赛_285_W": {
+        "action": "DoNothing",
+        "timeout": 25000,
+        "next": [
+            "VF_冬谷竞赛_285"
+        ]
+    },
+    "VF_冬谷竞赛_285": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 25000,
+        "roi": [
+            1051,
+            620,
+            229,
+            98
+        ],
+        "next": [
+            "VF_冬谷竞赛_286"
+        ]
+    },
+    "VF_冬谷竞赛_286": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.665,
+        "action": "Click",
+        "timeout": 30000,
+        "post_delay": 1500,
+        "roi": [
+            1043,
+            626,
+            229,
+            86
+        ],
+        "next": [
+            "VF_冬谷竞赛_287_W"
+        ]
+    },
+    "VF_冬谷竞赛_287_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_287"
+        ]
+    },
+    "VF_冬谷竞赛_287": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_288"
+        ]
+    },
+    "VF_冬谷竞赛_288": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_288_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_289"
+        ]
+    },
+    "VF_冬谷竞赛_288_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "bule.png",
+        "threshold": 0.5,
+        "action": "Click",
+        "roi": [
+            801,
+            208,
+            58,
+            44
+        ],
+        "next": [
+            "VF_冬谷竞赛_288"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_289": {
+        "action": "Click",
+        "target": [
+            1210,
+            456
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_290"
+        ]
+    },
+    "VF_冬谷竞赛_290": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_290_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_289"
+        ],
+        "max_hit": 1
+    },
+    "VF_冬谷竞赛_290_Hit": {
+        "recognition": "OCR",
+        "expected": [
+            "目标"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ],
+        "action": "DoNothing",
+        "roi": [
+            1172,
+            628,
+            61,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_291"
+        ]
+    },
+    "VF_冬谷竞赛_291": {
+        "action": "Click",
+        "target": [
+            830,
+            233
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_292"
+        ]
+    },
+    "VF_冬谷竞赛_292": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_292_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_293_W"
+        ]
+    },
+    "VF_冬谷竞赛_292_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_292"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_293_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_293"
+        ]
+    },
+    "VF_冬谷竞赛_293": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_294"
+        ]
+    },
+    "VF_冬谷竞赛_294": {
+        "action": "Click",
+        "target": [
+            1096,
+            535
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_295"
+        ]
+    },
+    "VF_冬谷竞赛_295": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_295_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_294"
+        ]
+    },
+    "VF_冬谷竞赛_295_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_296"
+        ]
+    },
+    "VF_冬谷竞赛_296": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_296_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_297_W"
+        ]
+    },
+    "VF_冬谷竞赛_296_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_296"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_297_W": {
+        "action": "DoNothing",
+        "timeout": 40000,
+        "next": [
+            "VF_冬谷竞赛_297"
+        ]
+    },
+    "VF_冬谷竞赛_297": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 40000,
+        "roi": [
+            890,
+            613,
+            173,
+            76
+        ],
+        "next": [
+            "VF_冬谷竞赛_298"
+        ]
+    },
+    "VF_冬谷竞赛_298": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 5000,
+        "roi": [
+            902,
+            621,
+            150,
+            63
+        ],
+        "order_by": "Horizontal",
+        "next": [
+            "VF_冬谷竞赛_299"
+        ]
+    },
+    "VF_冬谷竞赛_299": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_299_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_300"
+        ]
+    },
+    "VF_冬谷竞赛_299_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_txlf.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "roi": [
+            1040,
+            525,
+            157,
+            46
+        ],
+        "next": [
+            "VF_冬谷竞赛_301"
+        ]
+    },
+    "VF_冬谷竞赛_301": {
+        "action": "Click",
+        "target": [
+            1109,
+            609
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_303"
+        ]
+    },
+    "VF_冬谷竞赛_303": {
+        "action": "Click",
+        "target": [
+            461,
+            472
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_304"
+        ]
+    },
+    "VF_冬谷竞赛_304": {
+        "action": "Click",
+        "target": [
+            671,
+            482
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_305"
+        ]
+    },
+    "VF_冬谷竞赛_305": {
+        "action": "Click",
+        "target": [
+            879,
+            480
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_306"
+        ]
+    },
+    "VF_冬谷竞赛_306": {
+        "recognition": "TemplateMatch",
+        "template": "dgjs_jrjs.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            1058,
+            607,
+            217,
+            109
+        ],
+        "pre_delay": 100,
+        "next": [
+            "VF_冬谷竞赛_307"
+        ]
+    },
+    "VF_冬谷竞赛_307": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_307_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_308"
+        ]
+    },
+    "VF_冬谷竞赛_307_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "qz_jia.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            32,
+            244,
+            130,
+            184
+        ],
+        "next": [
+            "VF_冬谷竞赛_307"
+        ],
+        "rate_limit": 200,
+        "pre_delay": 100,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_308": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_308_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_309"
+        ]
+    },
+    "VF_冬谷竞赛_308_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "庞贝.png",
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_310"
+        ]
+    },
+    "VF_冬谷竞赛_310": {
+        "recognition": "TemplateMatch",
+        "template": "庞贝.png",
+        "threshold": 0.8,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "target_offset": [
+            0,
+            -60,
+            0,
+            0
+        ],
+        "next": [
+            "VF_冬谷竞赛_311"
+        ]
+    },
+    "VF_冬谷竞赛_311": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_311_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_312"
+        ]
+    },
+    "VF_冬谷竞赛_311_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "yanxue_juese_duigou.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            1128,
+            664,
+            125,
+            48
+        ],
+        "next": [
+            "VF_冬谷竞赛_311"
+        ],
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_冬谷竞赛_312": {
+        "recognition": "OCR",
+        "expected": [
+            "开始"
+        ],
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 600,
+        "roi": [
+            1072,
+            636,
+            100,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_313"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ]
+    },
+    "VF_冬谷竞赛_313": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 800,
+        "roi": [
+            679,
+            386,
+            186,
+            89
+        ],
+        "next": [
+            "VF_冬谷竞赛_314"
+        ]
+    },
+    "VF_冬谷竞赛_314": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_314_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_316_W"
+        ]
+    },
+    "VF_冬谷竞赛_314_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "duigou1.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_313"
+        ]
+    },
+    "VF_冬谷竞赛_316_W": {
+        "action": "DoNothing",
+        "timeout": 25000,
+        "next": [
+            "VF_冬谷竞赛_316"
+        ]
+    },
+    "VF_冬谷竞赛_316": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 25000,
+        "roi": [
+            1051,
+            620,
+            229,
+            98
+        ],
+        "next": [
+            "VF_冬谷竞赛_315"
+        ]
+    },
+    "VF_冬谷竞赛_315": {
+        "action": "Swipe",
+        "begin": [
+            310,
+            646
+        ],
+        "end": [
+            907,
+            640
+        ],
+        "duration": 900,
+        "post_delay": 600,
+        "next": [
+            "VF_冬谷竞赛_317"
+        ]
+    },
+    "VF_冬谷竞赛_317": {
+        "recognition": "TemplateMatch",
+        "template": "kszd.png",
+        "threshold": 0.665,
+        "action": "Click",
+        "timeout": 30000,
+        "post_delay": 1500,
+        "roi": [
+            1043,
+            626,
+            229,
+            86
+        ],
+        "next": [
+            "VF_冬谷竞赛_339"
+        ]
+    },
+    "VF_冬谷竞赛_339": {
+        "action": "Click",
+        "target": [
+            831,
+            233
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_319"
+        ]
+    },
+    "VF_冬谷竞赛_319": {
+        "action": "Click",
+        "target": [
+            1091,
+            540
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_320"
+        ]
+    },
+    "VF_冬谷竞赛_320": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_320_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_319"
+        ]
+    },
+    "VF_冬谷竞赛_320_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_321"
+        ]
+    },
+    "VF_冬谷竞赛_321": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_321_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_322_W"
+        ]
+    },
+    "VF_冬谷竞赛_321_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_321"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_322_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_322"
+        ]
+    },
+    "VF_冬谷竞赛_322": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_323"
+        ]
+    },
+    "VF_冬谷竞赛_323": {
+        "action": "Click",
+        "target": [
+            1025,
+            285
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_324"
+        ]
+    },
+    "VF_冬谷竞赛_324": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_324_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_323"
+        ]
+    },
+    "VF_冬谷竞赛_324_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_325"
+        ]
+    },
+    "VF_冬谷竞赛_325": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_325_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_326_W"
+        ]
+    },
+    "VF_冬谷竞赛_325_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_325"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_326_W": {
+        "action": "DoNothing",
+        "timeout": 30000,
+        "next": [
+            "VF_冬谷竞赛_326"
+        ]
+    },
+    "VF_冬谷竞赛_326": {
+        "recognition": "TemplateMatch",
+        "template": "zd_dj.png",
+        "threshold": 0.6,
+        "action": "DoNothing",
+        "timeout": 30000,
+        "roi": [
+            1150,
+            563,
+            105,
+            132
+        ],
+        "next": [
+            "VF_冬谷竞赛_327"
+        ]
+    },
+    "VF_冬谷竞赛_327": {
+        "action": "Click",
+        "target": [
+            1209,
+            451
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_328"
+        ]
+    },
+    "VF_冬谷竞赛_328": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_328_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_327"
+        ],
+        "max_hit": 1
+    },
+    "VF_冬谷竞赛_328_Hit": {
+        "recognition": "OCR",
+        "expected": [
+            "目标"
+        ],
+        "replace": [
+            [
+                "汉漠拉比法典",
+                "汉谟拉比法典"
+            ],
+            [
+                "少虞剑",
+                "少虡剑"
+            ],
+            [
+                "云雷纹大饶",
+                "云雷纹大铙"
+            ],
+            [
+                "乌音山水钟",
+                "鸟音山水钟"
+            ],
+            [
+                "虎贝",
+                "庞贝"
+            ],
+            [
+                "秦公鎛",
+                "秦公镈"
+            ],
+            [
+                "免形陶[顷埙]",
+                "兔形陶埙"
+            ],
+            [
+                "兔形陶顷",
+                "兔形陶埙"
+            ]
+        ],
+        "action": "DoNothing",
+        "roi": [
+            1172,
+            628,
+            61,
+            34
+        ],
+        "next": [
+            "VF_冬谷竞赛_329"
+        ]
+    },
+    "VF_冬谷竞赛_329": {
+        "action": "Click",
+        "target": [
+            706,
+            418
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_330"
+        ]
+    },
+    "VF_冬谷竞赛_330": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_330_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_329"
+        ]
+    },
+    "VF_冬谷竞赛_330_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_331"
+        ]
+    },
+    "VF_冬谷竞赛_331": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_冬谷竞赛_331_Hit"
+        ],
+        "on_error": [
+            "VF_冬谷竞赛_332_W"
+        ]
+    },
+    "VF_冬谷竞赛_331_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "zd_qr.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_冬谷竞赛_331"
+        ],
+        "max_hit": 1,
+        "rate_limit": 200,
+        "post_delay": 3000
+    },
+    "VF_冬谷竞赛_332_W": {
+        "action": "DoNothing",
+        "timeout": 40000,
+        "next": [
+            "VF_冬谷竞赛_332"
+        ]
+    },
+    "VF_冬谷竞赛_332": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "DoNothing",
+        "timeout": 40000,
+        "roi": [
+            890,
+            613,
+            173,
+            76
+        ],
+        "next": [
+            "VF_冬谷竞赛_333"
+        ]
+    },
+    "VF_冬谷竞赛_333": {
+        "recognition": "TemplateMatch",
+        "template": "qd.png",
+        "threshold": 0.65,
+        "action": "Click",
+        "timeout": 8000,
+        "post_delay": 5000,
+        "roi": [
+            902,
+            621,
+            150,
+            63
+        ],
+        "order_by": "Horizontal",
+        "next": [
             "VF_冬谷竞赛_134"
+        ]
+    },
+    "VF_冬谷竞赛_309": {
+        "action": "Swipe",
+        "begin": [
+            1200,
+            353
+        ],
+        "end": [
+            800,
+            358
+        ],
+        "duration": 900,
+        "post_delay": 600,
+        "post_wait_freezes": 1,
+        "next": [
+            "VF_冬谷竞赛_308"
+        ]
+    },
+    "VF_冬谷竞赛_300": {
+        "action": "Click",
+        "target": [
+            993,
+            565
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_299"
+        ]
+    },
+    "VF_冬谷竞赛_279": {
+        "action": "Swipe",
+        "begin": [
+            1200,
+            353
+        ],
+        "end": [
+            800,
+            358
+        ],
+        "duration": 900,
+        "post_delay": 600,
+        "post_wait_freezes": 1,
+        "next": [
+            "VF_冬谷竞赛_278"
+        ]
+    },
+    "VF_冬谷竞赛_274": {
+        "action": "Click",
+        "target": [
+            702,
+            569
+        ],
+        "post_delay": 500,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_273"
+        ]
+    },
+    "VF_冬谷竞赛_255": {
+        "action": "Swipe",
+        "begin": [
+            1200,
+            353
+        ],
+        "end": [
+            800,
+            358
+        ],
+        "duration": 900,
+        "post_delay": 600,
+        "post_wait_freezes": 1,
+        "next": [
+            "VF_冬谷竞赛_254"
         ]
     },
     "VF_冬谷竞赛_134": {
@@ -3444,6 +5998,30 @@
         "pre_delay": 200,
         "next": [
             "VF_冬谷竞赛_49"
+        ]
+    },
+    "VF_冬谷竞赛_249": {
+        "action": "Click",
+        "target": [
+            471,
+            600
+        ],
+        "post_delay": 300,
+        "pre_delay": 200,
+        "next": [
+            "VF_冬谷竞赛_248"
+        ]
+    },
+    "VF_冬谷竞赛_213": {
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_11"
+        ]
+    },
+    "VF_冬谷竞赛_252": {
+        "action": "DoNothing",
+        "next": [
+            "VF_冬谷竞赛_214"
         ]
     },
     "VF_冬谷竞赛_End": {
