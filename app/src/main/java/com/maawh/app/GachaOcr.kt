@@ -180,8 +180,11 @@ object GachaDictionary {
      * 短串（≤6 字符，如「/孤岛螺旋」）容差 1、长串容差 2——四字池名带前缀后
      * 两两距离 ≥3，容差 2 不会误并两个真实池。
      */
-    fun bannerMatch(a: String, b: String): Boolean =
-        levenshtein(a, b) <= (if (minOf(a.length, b.length) <= 6) 1 else 2)
+    // 容差统一 1 个字（2026-12-03 收紧，原短名 1/长名 2）：两个真实不同的卡池名
+    // 可能只差两个字（活动 UP 期次命名相近），长名容差 2 会把它们归并混杂
+    // （normalizeBanners 按条数降序选正字，少数池被并进多数池）。代价是同一池的
+    // OCR 偶发双字错写会分裂成独立组（少见，且「分裂可见」远好于「混杂不可分」）。
+    fun bannerMatch(a: String, b: String): Boolean = levenshtein(a, b) <= 1
 
     fun levenshtein(a: String, b: String): Int {
         if (a == b) return 0
