@@ -168,6 +168,24 @@ object GachaStore {
                     added++
                 }
             }
+            // ★ 稀有度一致性兜底（2026-12-03，单行误判实锤）：同一器者的稀有度在游戏内
+            // 恒定——竖条取色被行内红色元素（角标/标记）带偏时单行会误判高稀有度
+            // （心形枪：29 条新生 vs 1 条特出）。按 name 取记录众数 rarity 修正
+            // （含本轮新增；误判单票压不过历史众数；无历史的新器者正常走本轮判定）。
+            runCatching {
+                val dist = HashMap<String, HashMap<String, Int>>()
+                for (r in existing) {
+                    dist.getOrPut(r.name) { HashMap() }.merge(r.rarity, 1, Int::plus)
+                }
+                for (i in existing.indices) {
+                    val r = existing[i]
+                    val m = dist[r.name] ?: continue
+                    val mode = m.entries.maxWithOrNull(compareBy({ it.value }, { it.key }))?.key ?: continue
+                    if (mode != r.rarity) {
+                        existing[i] = r.copy(rarity = mode)
+                    }
+                }
+            }
             // 新→旧；同分钟保持抓取顺序（mergeSort 稳定）
             existing.sortByDescending { it.ts }
             atomicWrite(recordsFile(ctx), serializeRecords(existing))
