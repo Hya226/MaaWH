@@ -3,7 +3,7 @@
   "interface_version": 2,
   "name": "whmx",
   "label": "物华弥新",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "removed": [
     "刷活动关",
     "关卡名",
@@ -260,7 +260,7 @@
         "关卡名",
         "刷取次数"
       ],
-      "description": "【无渡风花】"
+      "description": "【山河育灵】"
     },
     {
       "name": "升15级并重置",
