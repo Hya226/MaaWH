@@ -256,6 +256,16 @@ app:cornerRadius="8dp"
                                 android:textStyle="bold" />
 
                             <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRestoreBak"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:text="@string/config_restore_bak"
+                                android:textSize="12sp"
+                                app:cornerRadius="8dp" />
+
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnNewProfile"
 app:cornerRadius="8dp"
                                 style="@style/Widget.Material3.Button.TonalButton"

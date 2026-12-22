@@ -345,6 +345,8 @@ class MainActivity : AppCompatActivity() {
         switchToolboxSection(ToolboxSection.GACHA)
         // 「编辑配置」：一键长草里切到配置管理（对标 maameow 的编辑配置/完成）
         binding.btnEditConfig.setOnClickListener { setConfigMode(!configMode) }
+        // 【从备份恢复】：QueueStore 的滚动备份（bak1 最新），防配置误覆盖无法找回
+        binding.btnRestoreBak.setOnClickListener { showRestoreBackupDialog() }
         binding.btnNewProfile.setOnClickListener { createProfile() }
         binding.btnGachaRun.setOnClickListener { startGachaCrawl() }
         binding.btnGachaFull.setOnClickListener { startGachaCrawl(full = true) }
@@ -3107,7 +3109,99 @@ class MainActivity : AppCompatActivity() {
         else -> "官服（${MaaConst.GAME_PKG_LAIGU}）"
     }
 
-    /** 任务设置卡：当前包名展示 */
+    /** 【从备份恢复】：列出 QueueStore 的滚动备份，整份替换当前所有配置 */
+    private fun showRestoreBackupDialog() {
+        val baks = QueueStore.backups(applicationContext)
+        if (baks.isEmpty()) {
+            toast("暂无备份（从本次起每次保存自动滚动备份 3 份）")
+            return
+        }
+        val fmt = java.text.SimpleDateFormat("MM-dd HH:mm")
+        val items = baks.map { (bak, xml, time) ->
+            val profiles = runCatching {
+                val o = org.json.JSONObject(xml)
+                o.optJSONArray("profiles")?.let { arr ->
+                    (0 until arr.length()).mapNotNull { i ->
+                        arr.optJSONObject(i)?.optString("name")
+                    }.joinToString("、")
+                } ?: ""
+            }.getOrDefault("")
+            val cnt = runCatching {
+                val o = org.json.JSONObject(xml)
+                o.optJSONArray("profiles")?.let { arr ->
+                    var n = 0
+                    for (i in 0 until arr.length()) n += arr.optJSONObject(i)?.optJSONArray("main")?.length() ?: 0
+                    n
+                } ?: 0
+            }.getOrDefault(0)
+            "$bak · ${fmt.format(time)} · $profiles（共 $cnt 项任务）"
+        }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("从备份恢复配置")
+            .setItems(items) { _, which ->
+                val bak = baks[which]
+                AlertDialog.Builder(this)
+                    .setTitle("确认恢复？")
+                    .setMessage("将用 ${bak.first}（${fmt.format(bak.third)}）的存档整份替换当前所有配置（当前配置先另存一份到 bak 滚动链，仍可再找回）。")
+                    .setPositiveButton("恢复") { _, _ ->
+                        // 解析备份 XML 的 state JSON → 内存配置表整体替换（与 QueueStore.load 同款解析）
+                        runCatching {
+                            val bakFile = java.io.File(
+                                applicationContext.applicationInfo.dataDir, "shared_prefs/${bak.first}.xml")
+                            val raw = bakFile.readText()
+                            val m = Regex("<string name=\"state\">([^<]+)</string>").find(raw)
+                                ?: throw RuntimeException("备份里没有 state")
+                            val json = m.groupValues[1].replace("&quot;", "\"").replace("&amp;", "&")
+                            val state = org.json.JSONObject(json)
+                            applyProfileTableChange {
+                                val profs = HashMap<String, QueueStore.Profile>()
+                                state.optJSONArray("profiles")?.let { arr ->
+                                    for (i in 0 until arr.length()) {
+                                        val p = arr.optJSONObject(i) ?: continue
+                                        val name = p.optString("name")
+                                        if (name.isBlank()) continue
+                                        val mains = ArrayList<QueueStore.SavedTask>()
+                                        p.optJSONArray("main")?.let { mj ->
+                                            for (k in 0 until mj.length()) {
+                                                val t = mj.optJSONObject(k) ?: continue
+                                                val case = HashMap<String, String>()
+                                                t.optJSONObject("case")?.let { cj ->
+                                                    cj.keys().forEach { ck -> case[ck] = cj.optString(ck) }
+                                                }
+                                                val input = HashMap<String, String>()
+                                                t.optJSONObject("input")?.let { ij ->
+                                                    ij.keys().forEach { ik -> input[ik] = ij.optString(ik) }
+                                                }
+                                                mains.add(QueueStore.SavedTask(
+                                                    name = t.optString("name"),
+                                                    entry = t.optString("entry"),
+                                                    enabled = t.optBoolean("enabled", true),
+                                                    caseOf = case, inputOf = input))
+                                            }
+                                        }
+                                        profs[name] = QueueStore.Profile(name, mains)
+                                    }
+                                }
+                                if (profs.isNotEmpty()) {
+                                    profileData.clear()
+                                    profileData.putAll(profs)
+                                    activeProfile = profs.keys.first()
+                                }
+                            }
+                            setupGamePkgCard()
+                            toast("已从备份恢复（${bak.first}）")
+                        }.onFailure {
+                            toast("恢复失败：${it.message}")
+                        }
+                    }
+                    .setNegativeButton("取消", null)
+                    .show()
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    /** 启动模式卡：当前包名展示 */
     private fun setupGamePkgCard() {
         binding.tvGamePkgCur.text = "当前：${gamePkgLabel()}"
     }

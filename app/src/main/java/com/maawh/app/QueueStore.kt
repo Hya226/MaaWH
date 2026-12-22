@@ -1,6 +1,7 @@
 package com.maawh.app
 
 import android.content.Context
+import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -111,6 +112,22 @@ object QueueStore {
      * 调用方必须检查并让用户可见——静默失败正是「配置消失」难以定位的原因。
      */
     fun save(ctx: Context, state: State): Boolean = try {
+        // ★ 滚动备份（2026-12-22 加，配代肝/测试配置丢失的排查）：每次落盘前把上一次的
+        // 存档 XML 快照到 bak1，旧 bak1→bak2、bak2→bak3。任何一次「State 缩水写入」
+        // （如本例：三配置变一配置）都能从备份里找回上一份完整存档。
+        runCatching {
+            val dir = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).let {
+                File(ctx.applicationInfo.dataDir, "shared_prefs")
+            }
+            val cur = File(dir, "$PREF.xml")
+            if (cur.isFile) {
+                val bak3 = File(dir, "$PREF.bak3.xml")
+                if (bak3.isFile) bak3.delete()
+                File(dir, "$PREF.bak2.xml").renameTo(bak3)
+                File(dir, "$PREF.bak1.xml").renameTo(File(dir, "$PREF.bak2.xml"))
+                cur.copyTo(File(dir, "$PREF.bak1.xml"), overwrite = true)
+            }
+        }
         prefs(ctx).edit().putString(KEY, toJson(state).toString()).commit().also { ok ->
             // 计入跨会话历史（日志页内存态重启即清）：失败时「第二天回查无线索」
             if (!ok) HistoryStore.appendError(ctx, "配置存档写入失败（磁盘水位或 IO 异常？），当次修改未保存")
@@ -120,6 +137,30 @@ object QueueStore {
         HistoryStore.appendError(ctx, "配置存档写入异常（${e.javaClass.simpleName}），当次修改未保存")
         false
     }
+
+    /** 备份快照（bak1 最新 → bak3 最旧）：返回 (文件名, xml 原文, 最后写入时间) */
+    fun backups(ctx: Context): List<Triple<String, String, java.util.Date>> {
+        val dir = File(ctx.applicationInfo.dataDir, "shared_prefs")
+        val out = ArrayList<Triple<String, String, java.util.Date>>()
+        for (i in 1..3) {
+            val f = File(dir, "$PREF.bak$i.xml")
+            if (!f.isFile) continue
+            runCatching {
+                val state = f.readText()
+                val m = Regex("<string name=\"state\">([^<]+)</string>").find(state)
+                val xml = m?.groupValues?.get(1)?.replace("&quot;", "\"")?.replace("&amp;", "&") ?: ""
+                out.add(Triple("bak$i", xml, java.util.Date(f.lastModified())))
+            }
+        }
+        return out
+    }
+
+    /** 从备份恢复：整份 XML 写回主存档（覆盖当前），返回是否成功 */
+    fun restoreBackup(ctx: Context, bakName: String): Boolean = runCatching {
+        val f = File(ctx.applicationInfo.dataDir, "shared_prefs/$bakName.xml")
+        val xml = f.readText()
+        prefs(ctx).edit().putString(KEY, xml).commit()
+    }.getOrDefault(false)
 
     fun clear(ctx: Context) {
         try {

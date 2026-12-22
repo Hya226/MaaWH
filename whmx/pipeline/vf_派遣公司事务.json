@@ -2,10 +2,10 @@
     "$meta": {
         "generatedBy": "MaaWH Studio",
         "editorVersion": "2.0",
-        "generatedAt": "2026-11-17T15:03:50+08:00",
+        "generatedAt": "2026-12-04T22:01:42+08:00",
         "flowFile": "派遣公司事务.flow.json",
-        "flowHash": "sha256:51dcbcf1aea4ddce47ac529b0584ff0de2d435a4a49c81ae6c8290981e8a701e",
-        "pipelineHash": "sha256:6e3fc8f596438d9f81fcbe1913bf6f7c277a4c3f5f4a889b72db8a81d54cf9fb",
+        "flowHash": "sha256:f7c93286a1ee536e149fff1c4a19d6d99234f231ab9c07b8b8496cb70c68f60e",
+        "pipelineHash": "sha256:610d0f422eb32e888e133e7d4f2405b0324ad6465dfcf3e35625fe1f416409e1",
         "frameW": 1280,
         "frameH": 720
     },
@@ -208,7 +208,27 @@
         "order_by": "Vertical",
         "pre_delay": 1500,
         "next": [
+            "VF_派遣公司事务_64"
+        ]
+    },
+    "VF_派遣公司事务_64": {
+        "action": "DoNothing",
+        "timeout": 1500,
+        "next": [
+            "VF_派遣公司事务_64_Hit"
+        ],
+        "on_error": [
             "VF_派遣公司事务_43"
+        ],
+        "max_hit": 1
+    },
+    "VF_派遣公司事务_64_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "chashi_rukou.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "next": [
+            "VF_派遣公司事务_49"
         ]
     },
     "VF_派遣公司事务_43": {
