@@ -1,0 +1,5 @@
+# 本地环境与产物（由 setup.sh / build_ui.py 生成）
+.venv/
+ui/
+logs/
+overlay/pipeline/_generated_*.json
