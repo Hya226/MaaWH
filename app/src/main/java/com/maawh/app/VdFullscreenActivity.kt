@@ -25,7 +25,13 @@ class VdFullscreenActivity : AppCompatActivity() {
     private var appliedH = 0
     private var appliedAspect = 0f
 
-    private val zoom = 0.9f
+    /** 画面缩放档（右上角 🔍 循环切换） */
+    private val zoomSteps = floatArrayOf(0.9f, 0.7f, 0.5f)
+    private var zoomStep = 0
+    private val zoom: Float get() = zoomSteps[zoomStep]
+
+    /** 键盘输入条是否展开 */
+    private var inputBarShown = false
 
     /** 界面整体缩放（与主界面同一份设置，见 DisplayScale） */
     override fun attachBaseContext(newBase: Context) {
@@ -122,6 +128,36 @@ class VdFullscreenActivity : AppCompatActivity() {
         }
 
         binding.vdClose.setOnClickListener { finish() }
+        // 【⌨ 键盘】输入条展开/收起：软键盘弹在全屏页输入框，文字经注入通道发到虚拟屏游戏
+        binding.vdKb.setOnClickListener {
+            inputBarShown = !inputBarShown
+            binding.vdInputBar.visibility =
+                if (inputBarShown) android.view.View.VISIBLE else android.view.View.GONE
+            if (inputBarShown) {
+                binding.etVdInput.requestFocus()
+                (getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                    .showSoftInput(binding.etVdInput, 0)
+            } else {
+                (getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                    .hideSoftInputFromWindow(binding.etVdInput.windowToken, 0)
+            }
+        }
+        binding.etVdInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND) {
+                sendVdInput()
+                true
+            } else false
+        }
+        binding.btnVdSend.setOnClickListener { sendVdInput() }
+        // 【删】退格：向虚拟屏注入 KEYCODE_DEL
+        binding.btnVdDel.setOnClickListener { ShizukuShell.sendDelKeyToGame() }
+        // 【🔍 缩放档】循环 0.9 → 0.7 → 0.5，fitFrame 按 zoom 重算
+        binding.vdZoom.setOnClickListener {
+            zoomStep = (zoomStep + 1) % zoomSteps.size
+            appliedW = 0
+            appliedH = 0
+            appliedAspect = 0f
+        }
         binding.vdImg.setOnTouchListener { v, ev ->
             when (ev.actionMasked) {
                 android.view.MotionEvent.ACTION_DOWN -> {
@@ -168,6 +204,22 @@ class VdFullscreenActivity : AppCompatActivity() {
             true
         }
         handler.post(tick)
+    }
+
+    /** 输入条发送：ASCII 走服务端按键直注入，中文降级剪贴板粘贴链（写剪贴板 → PASTE → 还原） */
+    private fun sendVdInput() {
+        val text = binding.etVdInput.text?.toString() ?: return
+        if (text.isEmpty()) return
+        binding.etVdInput.setText("")
+        Thread {
+            val ok = runCatching { ShizukuShell.sendTextToGame(text, this) }.getOrDefault(false)
+            runOnUiThread {
+                if (!ok) {
+                    binding.etVdInput.setText(text)
+                    android.widget.Toast.makeText(this, "发送失败", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }.start()
     }
 
     /** 全屏页坐标基准：展示帧为 VD 帧的 1/2（×2 还原 VD 原生坐标） */
