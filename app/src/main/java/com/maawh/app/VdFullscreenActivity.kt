@@ -33,10 +33,6 @@ class VdFullscreenActivity : AppCompatActivity() {
     /** 键盘输入条是否展开 */
     private var inputBarShown = false
 
-    /** 悬浮小键盘（自制按键面板，ASCII 即点即注入；面板可拖动） */
-    private var kbPanel: android.widget.LinearLayout? = null
-    private var kbUpper = false
-
     /** 界面整体缩放（与主界面同一份设置，见 DisplayScale） */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(DisplayScale.wrap(newBase))
@@ -132,8 +128,10 @@ class VdFullscreenActivity : AppCompatActivity() {
         }
 
         binding.vdClose.setOnClickListener { finish() }
-        // 【⌨ 键盘】输入条展开/收起：软键盘弹在全屏页输入框，文字经注入通道发到虚拟屏游戏
-        binding.vdKb.setOnClickListener { toggleGameKeyboard() }
+        // 【⌨ 键盘】MAA-Meow 式输入条：原生系统键盘输入，ASCII 按键直注入 / 中文剪贴板粘贴链
+        binding.vdKb.setOnClickListener { setInputBar(!inputBarShown) }
+        // 【✕】收起输入条（顺带收软键盘）
+        binding.btnVdClose.setOnClickListener { setInputBar(false) }
         binding.etVdInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND) {
                 sendVdInput()
@@ -141,8 +139,17 @@ class VdFullscreenActivity : AppCompatActivity() {
             } else false
         }
         binding.btnVdSend.setOnClickListener { sendVdInput() }
-        // 【删】退格：向虚拟屏注入 KEYCODE_DEL
-        binding.btnVdDel.setOnClickListener { ShizukuShell.sendDelKeyToGame() }
+        // 【⌫】删输入框末字符（本地编辑，与软键盘互补）
+        binding.btnVdDel.setOnClickListener {
+            val t = binding.etVdInput
+            val s = t.text?.toString() ?: return@setOnClickListener
+            if (s.isNotEmpty()) {
+                t.setText(s.dropLast(1))
+                t.setSelection(t.text.length)
+            }
+        }
+        // 【↵】向虚拟屏游戏注入 KEYCODE_ENTER（游戏内确认/换行）
+        binding.btnVdEnter.setOnClickListener { Thread { ShizukuShell.injectKeyVD(66) }.start() }
         // 【⤢ 缩放档】循环 铺满 → 70% → 50%，fitFrame 按 zoom 重算；toast 报当前档
         binding.vdZoom.setOnClickListener {
             zoomStep = (zoomStep + 1) % zoomSteps.size
@@ -201,173 +208,22 @@ class VdFullscreenActivity : AppCompatActivity() {
         handler.post(tick)
     }
 
-    /** 悬浮小键盘显隐 */
-    private fun toggleGameKeyboard() {
-        if (kbPanel != null) {
-            binding.root.removeView(kbPanel)
-            kbPanel = null
-            return
-        }
-        kbPanel = buildGameKeyboard()
-        binding.root.addView(kbPanel)
-    }
-
-    private val kbKeyViews = ArrayList<Pair<android.widget.TextView, String>>()
-
-    /** 自制悬浮小键盘：ASCII 按键即点即注入到虚拟屏（不依赖系统输入法、不遮挡画面）。
-     *  面板固定 32% 屏宽（贴右侧居中），把手行可拖动挪位置。 */
-    private fun buildGameKeyboard(): android.widget.LinearLayout {
-        val ctx = this
-        val density = resources.displayMetrics.density
-        fun dpv(v: Int) = (v * density).toInt()
-        val panelW = (resources.displayMetrics.widthPixels * 0.32f).toInt()
-
-        fun key(label: String, onClick: () -> Unit): android.widget.TextView =
-            android.widget.TextView(ctx).apply {
-                text = label
-                gravity = android.view.Gravity.CENTER
-                textSize = 13f
-                setTextColor(android.graphics.Color.WHITE)
-                background = android.graphics.drawable.GradientDrawable().apply {
-                    cornerRadius = dpv(6).toFloat()
-                    setColor(0x66444444.toInt())
-                }
-                layoutParams = android.widget.LinearLayout.LayoutParams(0,
-                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                ).apply { setMargins(dpv(1), dpv(2), dpv(1), dpv(2)) }
-                setPadding(0, dpv(9), 0, dpv(9))
-                setOnClickListener { onClick() }
-            }
-
-        val panel = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            background = android.graphics.drawable.GradientDrawable().apply {
-                cornerRadius = dpv(10).toFloat()
-                setColor(0xCC1C1C22.toInt())
-            }
-            setPadding(dpv(6), dpv(4), dpv(6), dpv(6))
-        }
-
-        // 把手行：拖动挪位置 + 中/EN 切换 + 关闭
-        val grip = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.CENTER_VERTICAL
-        }
-        val gripTxt = android.widget.TextView(ctx).apply {
-            text = "⠿ 小键盘"
-            textSize = 11f
-            setTextColor(android.graphics.Color.LTGRAY)
-            layoutParams = android.widget.LinearLayout.LayoutParams(0,
-                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        }
-        grip.addView(gripTxt)
-        val midBtn = android.widget.TextView(ctx).apply {
-            text = "中"
-            textSize = 12f
-            setTextColor(android.graphics.Color.WHITE)
-            setPadding(dpv(10), dpv(2), dpv(10), dpv(2))
-            setOnClickListener {
-                toggleGameKeyboard()
-                inputBarShown = true
-                binding.vdInputBar.visibility = android.view.View.VISIBLE
-                binding.etVdInput.requestFocus()
-                (getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
-                    .showSoftInput(binding.etVdInput, 0)
-            }
-        }
-        grip.addView(midBtn)
-        val closeKb = android.widget.TextView(ctx).apply {
-            text = "✕"
-            textSize = 12f
-            setTextColor(android.graphics.Color.LTGRAY)
-            setPadding(dpv(10), dpv(2), dpv(2), dpv(2))
-            setOnClickListener { toggleGameKeyboard() }
-        }
-        grip.addView(closeKb)
-        panel.addView(grip)
-
-        // 键位行（横排 LinearLayout，每键 weight=1 均分面板宽）
-        val rows = listOf(
-            listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
-            listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
-            listOf("⇧", "a", "s", "d", "f", "g", "h", "j", "k", "l"),
-            listOf("z", "x", "c", "v", "b", "n", "m", ",", ".", "⌫"),
-        )
-        for (rowKeys in rows) {
-            val row = android.widget.LinearLayout(ctx).apply {
-                orientation = android.widget.LinearLayout.HORIZONTAL
-            }
-            for (k in rowKeys) {
-                val disp = when (k) {
-                    "⇧" -> if (kbUpper) "⇧A" else "⇧"
-                    else -> if (kbUpper) k.uppercase() else k
-                }
-                val btn = key(disp) {
-                    when (k) {
-                        "⇧" -> { kbUpper = !kbUpper; refreshKbKeys() }
-                        "⌫" -> ShizukuShell.sendDelKeyToGame()
-                        else -> ShizukuShell.sendTextToGame(
-                            if (kbUpper) k.uppercase() else k, ctx)
-                    }
-                }
-                kbKeyViews.add(btn to k)
-                row.addView(btn)
-            }
-            panel.addView(row, android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-                android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
-        }
-
-        // 底部行：空格 / 回车
-        val bottom = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.HORIZONTAL
-        }
-        fun wideKey(label: String, weight: Float, onClick: () -> Unit) {
-            val t = android.widget.TextView(ctx).apply {
-                text = label
-                gravity = android.view.Gravity.CENTER
-                textSize = 13f
-                setTextColor(android.graphics.Color.WHITE)
-                background = android.graphics.drawable.GradientDrawable().apply {
-                    cornerRadius = dpv(6).toFloat()
-                    setColor(0x66444444.toInt())
-                }
-                layoutParams = android.widget.LinearLayout.LayoutParams(
-                    0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, weight
-                ).apply { setMargins(dpv(1), dpv(2), dpv(1), dpv(2)) }
-                setPadding(0, dpv(9), 0, dpv(9))
-                setOnClickListener { onClick() }
-            }
-            bottom.addView(t)
-        }
-        wideKey("空格", 3f) { ShizukuShell.sendDelKeyToGame(); }
-        bottom.addView(bottomKeyEnter())
-        panel.addView(bottom)
-        return panel
-    }
-
-    private fun bottomKeyEnter(): android.widget.TextView {
-        val t = android.widget.TextView(this)
-        t.text = "↵"
-        t.gravity = android.view.Gravity.CENTER
-        t.textSize = 14f
-        t.setTextColor(android.graphics.Color.WHITE)
-        val pad = (resources.displayMetrics.density * 9).toInt()
-        t.setPadding(0, pad, 0, pad)
-        t.setOnClickListener { ShizukuShell.injectKeyVD(66) }   // KEYCODE_ENTER
-        return t
-    }
-
-    private fun refreshKbKeys() {
-        for ((t, c) in kbKeyViews) {
-            t.text = when (c) {
-                "⇧" -> if (kbUpper) "⇧A" else "⇧"
-                else -> if (kbUpper) c.uppercase() else c
-            }
+    /** 输入条显隐 + 软键盘联动 */
+    private fun setInputBar(show: Boolean) {
+        inputBarShown = show
+        binding.vdInputBar.visibility =
+            if (show) android.view.View.VISIBLE else android.view.View.GONE
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as
+            android.view.inputmethod.InputMethodManager
+        if (show) {
+            binding.etVdInput.requestFocus()
+            imm.showSoftInput(binding.etVdInput, 0)
+        } else {
+            imm.hideSoftInputFromWindow(binding.etVdInput.windowToken, 0)
         }
     }
 
-    /** 输入条发送：ASCII 走服务端按键直注入，中文降级剪贴板粘贴链（写剪贴板 → PASTE → 还原） */    /** 输入条发送：ASCII 走服务端按键直注入，中文降级剪贴板粘贴链（写剪贴板 → PASTE → 还原） */
+    /** 输入条发送：ASCII 走服务端按键直注入，中文降级剪贴板粘贴链（写剪贴板 → PASTE → 还原） */
     private fun sendVdInput() {
         val text = binding.etVdInput.text?.toString() ?: return
         if (text.isEmpty()) return

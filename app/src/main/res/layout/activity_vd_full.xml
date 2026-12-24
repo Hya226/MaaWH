@@ -77,16 +77,19 @@
             android:background="#44000000" />
     </LinearLayout>
 
-    <!-- 键盘输入条（虚拟屏键盘小组件）：输入经注入通道发到虚拟屏里的游戏 -->
+    <!-- 键盘输入条（MAA-Meow 式）：输入框 + ⌫ ↵ ➤ ✕，文字经注入通道发到虚拟屏里的游戏 -->
     <LinearLayout
         android:id="@+id/vdInputBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="#B3000000"
+        android:background="#E6000000"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="6dp"
+        android:paddingLeft="10dp"
+        android:paddingTop="6dp"
+        android:paddingRight="4dp"
+        android:paddingBottom="6dp"
         android:visibility="gone">
 
         <EditText
@@ -94,34 +97,45 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_card"
-            android:hint="输入发送到游戏（回车发送）"
+            android:background="@drawable/bg_input_dark"
+            android:hint="输入要发送的文字"
             android:imeOptions="actionSend"
             android:inputType="text"
             android:maxLines="1"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:textColor="@color/text_primary"
+            android:paddingLeft="12dp"
+            android:paddingTop="9dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="9dp"
+            android:textColor="#FFFFFF"
             android:textColorHint="#66FFFFFF"
             android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/btnVdSend"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="10dp"
-            android:text="发"
-            android:textColor="@color/accent"
-            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/btnVdDel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="10dp"
-            android:text="删"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp" />
+            android:text="⌫"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnVdEnter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="↵"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnVdSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="➤"
+            android:textColor="@color/accent"
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/btnVdClose"
@@ -129,7 +143,7 @@
             android:layout_height="wrap_content"
             android:padding="10dp"
             android:text="✕"
-            android:textColor="@color/text_secondary"
-            android:textSize="15sp" />
+            android:textColor="#88FFFFFF"
+            android:textSize="16sp" />
     </LinearLayout>
 </FrameLayout>
