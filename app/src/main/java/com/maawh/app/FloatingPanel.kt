@@ -47,6 +47,14 @@ object FloatingPanel {
     private var statusView: TextView? = null
     private var pendingText: String? = null
     private var lp: WindowManager.LayoutParams? = null
+    private var inputRow: LinearLayout? = null
+    private var inputEdit: android.widget.EditText? = null
+    private var shrinkBtnView: TextView? = null
+    private var shrinkBtn: TextView? = null
+
+    /** 缩小档：true = 半尺寸（画面 216×122 档），false = 全尺寸 432×243；持久化 maawh_settings */
+    @Volatile
+    private var shrunk = false
 
     /** 用户点过 [×] 后置位：本次后台会话内不再自动弹出；回前台（hide）复位 */
     @Volatile
@@ -119,8 +127,9 @@ object FloatingPanel {
         // 画面尺寸跟随「页面缩放」：DisplayScale 只改 densityDpi，这里的 px 常量不会自己缩，
         // 不跟着缩会出现「窗口字变小、虚拟屏画面还是那么大」
         val scale = DisplayScale.percent(ctx) / 100f
-        val frameW = (FRAME_W * scale).toInt()
-        val frameH = (FRAME_H * scale).toInt()
+        val shrinkFactor = if (shrunk) 0.55f else 1f
+        val frameW = (FRAME_W * scale * shrinkFactor).toInt()
+        val frameH = (FRAME_H * scale * shrinkFactor).toInt()
 
         fun chip(label: String, onClick: () -> Unit): TextView = TextView(ctx).apply {
             text = label
@@ -200,6 +209,30 @@ object FloatingPanel {
             dismissed = true
             detach()
         })
+        val shrinkBtn = TextView(ctx).apply {
+            text = if (shrunk) "⤢" else "⤡"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setPadding(dp(density, 10), dp(density, 4), dp(density, 10), dp(density, 4))
+            setOnClickListener {
+                shrunk = !shrunk
+                ctx.getSharedPreferences("maawh_settings", Context.MODE_PRIVATE)
+                    .edit().putBoolean("panel_shrunk", shrunk).apply()
+                // 整窗重挂最稳（输入条状态随重挂收起，键盘一并收起）
+                detach()
+                attach()
+            }
+        }
+        shrinkBtnView = shrinkBtn
+        row.addView(shrinkBtn)
+        val kbBtn = TextView(ctx).apply {
+            text = "⌨"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setPadding(dp(density, 10), dp(density, 4), dp(density, 10), dp(density, 4))
+            setOnClickListener { toggleInputRow(ctx, box) }
+        }
+        row.addView(kbBtn)
         box.addView(row)
         rootView = box
 
@@ -273,7 +306,81 @@ object FloatingPanel {
         surfaceView = null
         fpsView = null
         statusView = null
+        inputRow = null
+        inputEdit = null
+        shrinkBtnView = null
         lp = null
+    }
+
+    /** 键盘输入条显示/收起；显示时窗口临时可聚焦（软键盘需要焦点），收起恢复不抢焦点 */
+    private fun toggleInputRow(ctx: Context, box: LinearLayout) {
+        val wm = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val params = lp ?: return
+        val existing = inputRow
+        if (existing != null) {
+            (ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                .hideSoftInputFromWindow(inputEdit?.windowToken ?: box.windowToken, 0)
+            box.removeView(existing)
+            inputRow = null
+            inputEdit = null
+            // 收起键盘条：窗口恢复不抢焦点（背后 App 的返回键正常）
+            params.flags = params.flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+            runCatching { wm.updateViewLayout(box, params) }
+            return
+        }
+        val et = android.widget.EditText(ctx).apply {
+            hint = "输入发送到游戏（回车发送）"
+            textSize = 12f
+            setSingleLine(true)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
+            setTextColor(Color.WHITE)
+            setHintTextColor(0x88FFFFFF.toInt())
+            setBackgroundResource(android.R.color.transparent)
+        }
+        inputEdit = et
+        val density = ctx.resources.displayMetrics.density
+        val send = TextView(ctx).apply {
+            text = "发"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setPadding(dp(density, 8), 0, dp(density, 8), 0)
+            setOnClickListener { sendInput(ctx) }
+        }
+        val del = TextView(ctx).apply {
+            text = "删"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setPadding(dp(density, 6), 0, dp(density, 6), 0)
+            setOnClickListener { ShizukuShell.sendDelKeyToGame() }
+        }
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(0x33000000)
+            setPadding(dp(density, 4), 0, dp(density, 4), 0)
+            addView(et, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(send)
+            addView(del)
+        }
+        inputRow = row
+        box.addView(row, 1)   // 画面框与状态行之间
+        // 显示键盘条：窗口临时可聚焦（软键盘需要焦点），收起时恢复 NOT_FOCUSABLE
+        params.flags = params.flags and (WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE.inv())
+        runCatching { wm.updateViewLayout(box, params) }
+        et.requestFocus()
+        (ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+            .showSoftInput(et, 0)
+    }
+
+    /** 输入条发送：ASCII 直注入，否则剪贴板粘贴链 */
+    private fun sendInput(ctx: Context) {
+        val et = inputEdit ?: return
+        val text = et.text?.toString() ?: return
+        if (text.isEmpty()) return
+        et.setText("")
+        if (!ShizukuShell.sendTextToGame(text, ctx)) {
+            Toast.makeText(ctx, "发送失败（虚拟屏未就绪？）", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun backToApp(ctx: Context) {

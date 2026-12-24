@@ -625,6 +625,42 @@ object ShizukuShell {
             .onFailure { report(LogLevel.WRN, "同步游戏包名失败: ${it.message}") }
     }
 
+    /**
+     * 【键盘小组件】把文字注入到虚拟屏里的游戏（悬浮窗输入条发送）。
+     * ASCII：服务端 KeyCharacterMap 转按键事件直注入（scrcpy 同款）；
+     * 非 ASCII/失败：剪贴板粘贴链——写宿主剪贴板 → 向游戏注入 KEYCODE_PASTE(279) →
+     * 300ms 后还原原剪贴板内容（MAA-Meow 同款，防覆盖用户自己的剪贴板）。
+     * 返回 true=已送达（直注入或粘贴）。
+     */
+    fun sendTextToGame(text: String, ctx: Context): Boolean {
+        if (text.isEmpty()) return true
+        runCatching {
+            if (ensureService().injectAsciiText(text)) return true
+        }.onFailure { report(LogLevel.WRN, "文字直注入失败：${it.message}") }
+        // 剪贴板粘贴链（App 端协调）
+        return runCatching {
+            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            val snapshot = cm.primaryClip?.getItemAt(0)?.text?.toString()
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("maawh", text))
+            injectKeyVD(279)   // KEYCODE_PASTE
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                runCatching {
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("maawh", snapshot ?: ""))
+                }
+            }, 300)
+            true
+        }.getOrDefault(false)
+    }
+
+    /** 退格键注入（悬浮窗键盘条的删除按钮） */
+    fun sendDelKeyToGame(): Boolean = try {
+        ensureService().injectKeyVD(67)   // KEYCODE_DEL
+        true
+    } catch (t: Throwable) {
+        report(LogLevel.WRN, "退格注入失败：${t.message}")
+        false
+    }
+
     private fun ensureService(): IUserService {
         service?.let { if (it.asBinder().isBinderAlive) return it }
         val ctx = checkNotNull(appContext) { "ShizukuShell 未 init()" }
@@ -670,7 +706,8 @@ object ShizukuShell {
                 //     0 = 渲染没起来，这是把"黑屏"和"渲染死"分开的决定性判据）
                 // v10: AIDL 码 19 takeGuardReport——任务结束即取回守护报告，不必跑两次
                 // v12: AIDL 码 21 setGamePackage（官服/B服切换，包名经 App 端同步进服务进程）
-                .version(12)
+                // v13: AIDL 码 22 injectAsciiText（悬浮窗键盘小组件：文字注入到虚拟屏）
+                .version(13)
                 .daemon(false)
             args = a
 

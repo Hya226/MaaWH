@@ -1389,6 +1389,32 @@ public class ShellUserService extends IUserService.Stub {
         }
     }
 
+    /**
+     * 【键盘小组件】ASCII 文本注入到虚拟屏（KeyCharacterMap 把字符转成按键事件序列，
+     * scrcpy 同款；逐事件走 injectKeyVD 的 setDisplayId + injectInputEvent 底层）。
+     * 非 ASCII（中文等）返回 false——调用方（App 端）降级剪贴板粘贴链。
+     */
+    @Override
+    public boolean injectAsciiText(String text) {
+        try {
+            if (mVdId < 0) return false;
+            if (text == null || text.isEmpty()) return true;
+            android.view.KeyCharacterMap kcm =
+                android.view.KeyCharacterMap.load(android.view.KeyCharacterMap.VIRTUAL_KEYBOARD);
+            android.view.KeyEvent[] events = kcm.getEvents(text.toCharArray());
+            if (events == null || events.length == 0) return false;
+            for (android.view.KeyEvent ev : events) {
+                setEventDisplay(ev, mVdId);
+                if (!injectInput(ev, 0)) return false;
+                // 字符间留 20ms：游戏输入框吞过快的连击
+                Thread.sleep(20);
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     @Override
     public int getStreamVolume(int stream) {
         try {

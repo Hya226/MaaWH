@@ -76,4 +76,8 @@ interface IUserService {
 
     // 设置运行时生效的游戏包名（官服/B服切换；App 端绑定/启动前幂等同步）
     void setGamePackage(String pkg) = 21;
+
+    // 【键盘小组件】ASCII 文本注入到虚拟屏（KeyCharacterMap 转按键事件序列，scrcpy 同款）；
+    // 非 ASCII（中文）返回 false——App 端走剪贴板粘贴链（写剪贴板 + injectKeyVD(PASTE)）
+    boolean injectAsciiText(String text) = 22;
 }
