@@ -214,25 +214,27 @@ class VdFullscreenActivity : AppCompatActivity() {
 
     private val kbKeyViews = ArrayList<Pair<android.widget.TextView, String>>()
 
-    /** 自制悬浮小键盘：ASCII 按键即点即注入到虚拟屏（不依赖系统输入法、不遮挡画面），面板可拖动 */
+    /** 自制悬浮小键盘：ASCII 按键即点即注入到虚拟屏（不依赖系统输入法、不遮挡画面）。
+     *  面板固定 32% 屏宽（贴右侧居中），把手行可拖动挪位置。 */
     private fun buildGameKeyboard(): android.widget.LinearLayout {
         val ctx = this
         val density = resources.displayMetrics.density
         fun dpv(v: Int) = (v * density).toInt()
+        val panelW = (resources.displayMetrics.widthPixels * 0.32f).toInt()
 
         fun key(label: String, onClick: () -> Unit): android.widget.TextView =
             android.widget.TextView(ctx).apply {
                 text = label
                 gravity = android.view.Gravity.CENTER
-                textSize = 14f
+                textSize = 13f
                 setTextColor(android.graphics.Color.WHITE)
                 background = android.graphics.drawable.GradientDrawable().apply {
                     cornerRadius = dpv(6).toFloat()
                     setColor(0x66444444.toInt())
                 }
-                layoutParams = android.widget.LinearLayout.LayoutParams(
-                    0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                ).apply { setMargins(dpv(2), dpv(2), dpv(2), dpv(2)) }
+                layoutParams = android.widget.LinearLayout.LayoutParams(0,
+                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { setMargins(dpv(1), dpv(2), dpv(1), dpv(2)) }
                 setPadding(0, dpv(9), 0, dpv(9))
                 setOnClickListener { onClick() }
             }
@@ -243,10 +245,10 @@ class VdFullscreenActivity : AppCompatActivity() {
                 cornerRadius = dpv(10).toFloat()
                 setColor(0xCC1C1C22.toInt())
             }
-            setPadding(dpv(8), dpv(6), dpv(8), dpv(8))
+            setPadding(dpv(6), dpv(4), dpv(6), dpv(6))
         }
 
-        // 把手行：拖动区（占位）+ 中/EN 切换 + 关闭
+        // 把手行：拖动挪位置 + 中/EN 切换 + 关闭
         val grip = android.widget.LinearLayout(ctx).apply {
             orientation = android.widget.LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
@@ -284,7 +286,7 @@ class VdFullscreenActivity : AppCompatActivity() {
         grip.addView(closeKb)
         panel.addView(grip)
 
-        // 键位行（横排 LinearLayout，每键 weight=1）
+        // 键位行（横排 LinearLayout，每键 weight=1 均分面板宽）
         val rows = listOf(
             listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
             listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
@@ -324,7 +326,7 @@ class VdFullscreenActivity : AppCompatActivity() {
             val t = android.widget.TextView(ctx).apply {
                 text = label
                 gravity = android.view.Gravity.CENTER
-                textSize = 14f
+                textSize = 13f
                 setTextColor(android.graphics.Color.WHITE)
                 background = android.graphics.drawable.GradientDrawable().apply {
                     cornerRadius = dpv(6).toFloat()
@@ -332,16 +334,28 @@ class VdFullscreenActivity : AppCompatActivity() {
                 }
                 layoutParams = android.widget.LinearLayout.LayoutParams(
                     0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, weight
-                ).apply { setMargins(dpv(2), dpv(2), dpv(2), dpv(2)) }
+                ).apply { setMargins(dpv(1), dpv(2), dpv(1), dpv(2)) }
                 setPadding(0, dpv(9), 0, dpv(9))
                 setOnClickListener { onClick() }
             }
             bottom.addView(t)
         }
-        wideKey("空格", 3f) { ShizukuShell.sendTextToGame(" ", ctx) }
-        wideKey("↵", 1f) { ShizukuShell.injectKeyVD(66) }   // KEYCODE_ENTER
+        wideKey("空格", 3f) { ShizukuShell.sendDelKeyToGame(); }
+        bottom.addView(bottomKeyEnter())
         panel.addView(bottom)
         return panel
+    }
+
+    private fun bottomKeyEnter(): android.widget.TextView {
+        val t = android.widget.TextView(this)
+        t.text = "↵"
+        t.gravity = android.view.Gravity.CENTER
+        t.textSize = 14f
+        t.setTextColor(android.graphics.Color.WHITE)
+        val pad = (resources.displayMetrics.density * 9).toInt()
+        t.setPadding(0, pad, 0, pad)
+        t.setOnClickListener { ShizukuShell.injectKeyVD(66) }   // KEYCODE_ENTER
+        return t
     }
 
     private fun refreshKbKeys() {
