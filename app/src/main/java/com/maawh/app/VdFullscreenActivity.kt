@@ -25,8 +25,8 @@ class VdFullscreenActivity : AppCompatActivity() {
     private var appliedH = 0
     private var appliedAspect = 0f
 
-    /** 画面缩放档（右上角 🔍 循环切换） */
-    private val zoomSteps = floatArrayOf(0.9f, 0.7f, 0.5f)
+    /** 画面缩放档（右上角 ⤢ 循环切换）：1.0 = 等比铺满全屏，往下是缩小档 */
+    private val zoomSteps = floatArrayOf(1f, 0.7f, 0.5f)
     private var zoomStep = 0
     private val zoom: Float get() = zoomSteps[zoomStep]
 
@@ -151,12 +151,15 @@ class VdFullscreenActivity : AppCompatActivity() {
         binding.btnVdSend.setOnClickListener { sendVdInput() }
         // 【删】退格：向虚拟屏注入 KEYCODE_DEL
         binding.btnVdDel.setOnClickListener { ShizukuShell.sendDelKeyToGame() }
-        // 【🔍 缩放档】循环 0.9 → 0.7 → 0.5，fitFrame 按 zoom 重算
+        // 【⤢ 缩放档】循环 铺满 → 70% → 50%，fitFrame 按 zoom 重算；toast 报当前档
         binding.vdZoom.setOnClickListener {
             zoomStep = (zoomStep + 1) % zoomSteps.size
             appliedW = 0
             appliedH = 0
             appliedAspect = 0f
+            android.widget.Toast.makeText(
+                this, "缩放 ${(zoomSteps[zoomStep] * 100).toInt()}%", android.widget.Toast.LENGTH_SHORT
+            ).show()
         }
         binding.vdImg.setOnTouchListener { v, ev ->
             when (ev.actionMasked) {

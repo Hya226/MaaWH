@@ -71,9 +71,9 @@
             android:layout_marginTop="6dp"
             android:gravity="center"
             android:padding="10dp"
-            android:text="🔍"
+            android:text="⤢"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="20sp"
             android:background="#44000000" />
     </LinearLayout>
 
