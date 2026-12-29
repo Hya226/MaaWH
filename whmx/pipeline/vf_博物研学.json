@@ -2,16 +2,16 @@
     "$meta": {
         "generatedBy": "MaaWH Studio",
         "editorVersion": "2.0",
-        "generatedAt": "2026-11-17T15:03:35+08:00",
+        "generatedAt": "2026-12-29T15:20:04+08:00",
         "flowFile": "博物研学.flow.json",
-        "flowHash": "sha256:e9dfaadff06c5e121311e954c8da43bba01e4dedb4947a904ffb20fd1b0de54b",
-        "pipelineHash": "sha256:8f1dee04ed7a8f7bbc5bd5abcc2266b4bb0682c93f977c874c7c19a534cb5669",
+        "flowHash": "sha256:658ef197c7cfd49881b4a69df17b495359cefabe3d153f1516299b9a522b07c0",
+        "pipelineHash": "sha256:85f3cb188121550fc535acb4270092d0f3b0408f75635f1c78819b40a58bfc2f",
         "frameW": 1280,
         "frameH": 720
     },
     "VF_博物研学": {
         "next": [
-            "VF_博物研学_226"
+            "VF_博物研学_227"
         ]
     },
     "VF_博物研学_56": {
@@ -1877,7 +1877,7 @@
     },
     "VF_博物研学_82_W": {
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "next": [
             "VF_博物研学_82"
         ]
@@ -1887,7 +1887,7 @@
         "template": "qr.png",
         "threshold": 0.7,
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "roi": [
             849,
             618,
@@ -2723,7 +2723,7 @@
     },
     "VF_博物研学_112_W": {
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "next": [
             "VF_博物研学_112"
         ]
@@ -2733,7 +2733,7 @@
         "template": "qr.png",
         "threshold": 0.7,
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "roi": [
             813,
             617,
@@ -3315,7 +3315,7 @@
     },
     "VF_博物研学_133_W": {
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "next": [
             "VF_博物研学_133"
         ]
@@ -3325,7 +3325,7 @@
         "template": "qr.png",
         "threshold": 0.7,
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "roi": [
             813,
             617,
@@ -3647,7 +3647,7 @@
     },
     "VF_博物研学_144_W": {
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "next": [
             "VF_博物研学_144"
         ]
@@ -3657,7 +3657,7 @@
         "template": "qr.png",
         "threshold": 0.7,
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "roi": [
             813,
             617,
@@ -3685,7 +3685,7 @@
         "template": "qr.png",
         "threshold": 0.65,
         "action": "Click",
-        "timeout": 8000,
+        "timeout": 10000,
         "post_delay": 800,
         "roi": [
             815,
@@ -3830,7 +3830,7 @@
     },
     "VF_博物研学_151_W": {
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "next": [
             "VF_博物研学_151"
         ]
@@ -3840,7 +3840,7 @@
         "template": "qr.png",
         "threshold": 0.7,
         "action": "DoNothing",
-        "timeout": 10000,
+        "timeout": 20000,
         "roi": [
             813,
             617,
@@ -3868,7 +3868,7 @@
         "template": "qr.png",
         "threshold": 0.65,
         "action": "Click",
-        "timeout": 8000,
+        "timeout": 10000,
         "post_delay": 800,
         "roi": [
             815,
@@ -4656,6 +4656,93 @@
         ],
         "next": [
             "VF_博物研学_226"
+        ],
+        "max_hit": 3,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_博物研学_227": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_博物研学_227_Hit"
+        ],
+        "on_error": [
+            "VF_博物研学_234"
+        ]
+    },
+    "VF_博物研学_227_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "yanxun.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "next": [
+            "VF_博物研学_227"
+        ],
+        "max_hit": 3,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_博物研学_234": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_博物研学_234_Hit"
+        ],
+        "on_error": [
+            "VF_博物研学_235"
+        ],
+        "max_hit": 3
+    },
+    "VF_博物研学_234_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "bwyx1.png",
+        "threshold": 0.7,
+        "action": "DoNothing",
+        "roi": [
+            92,
+            146,
+            195,
+            116
+        ],
+        "next": [
+            "VF_博物研学_228"
+        ]
+    },
+    "VF_博物研学_235": {
+        "action": "ClickKey",
+        "key": [
+            4
+        ],
+        "pre_delay": 200,
+        "post_delay": 500,
+        "next": [
+            "VF_博物研学_226"
+        ]
+    },
+    "VF_博物研学_228": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_博物研学_228_Hit"
+        ],
+        "on_error": [
+            "VF_博物研学_56"
+        ]
+    },
+    "VF_博物研学_228_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "bwyx1.png",
+        "threshold": 0.75,
+        "action": "Click",
+        "roi": [
+            92,
+            146,
+            195,
+            116
+        ],
+        "next": [
+            "VF_博物研学_228"
         ],
         "max_hit": 3,
         "rate_limit": 200,

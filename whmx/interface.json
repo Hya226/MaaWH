@@ -260,7 +260,7 @@
         "关卡名",
         "刷取次数"
       ],
-      "description": "【山河育灵】"
+      "description": "【刹那春秋】"
     },
     {
       "name": "升15级并重置",
@@ -3871,6 +3871,60 @@
           }
         }
       ]
+    },
+    "B服": {
+      "type": "switch",
+      "label": "B服",
+      "cases": [
+        {
+          "name": "Yes",
+          "pipeline_override": {
+            "VF_博物研学_229": {
+              "next": [
+                "VF_博物研学_227"
+              ]
+            }
+          }
+        },
+        {
+          "name": "No",
+          "pipeline_override": {
+            "VF_博物研学_229": {
+              "next": [
+                "VF_博物研学_232"
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "No"
+    },
+    "官服": {
+      "type": "switch",
+      "label": "官服",
+      "cases": [
+        {
+          "name": "Yes",
+          "pipeline_override": {
+            "VF_博物研学_230": {
+              "next": [
+                "VF_博物研学_226"
+              ]
+            }
+          }
+        },
+        {
+          "name": "No",
+          "pipeline_override": {
+            "VF_博物研学_230": {
+              "next": [
+                "VF_博物研学_229"
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "Yes"
     }
   }
 }

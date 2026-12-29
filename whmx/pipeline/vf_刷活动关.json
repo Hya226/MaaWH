@@ -2,10 +2,10 @@
     "$meta": {
         "generatedBy": "MaaWH Studio",
         "editorVersion": "2.0",
-        "generatedAt": "2026-12-03T21:04:00+08:00",
+        "generatedAt": "2026-12-24T14:42:04+08:00",
         "flowFile": "刷活动关.flow.json",
-        "flowHash": "sha256:70d963132e8309fb7531a66142df1dd962b3dda65f81338fc977da0951d970ad",
-        "pipelineHash": "sha256:cce5d80fd243d4dbb8938564412c16d842ba2f53282047548278de38310ad104",
+        "flowHash": "sha256:85bbbed22bf8e62c683ee6e91b7b5f6a2d52e4af513ffb4b1b114196594071fc",
+        "pipelineHash": "sha256:a7bae92f8e8e394c4b4f03d80705a1da50207568ea8f09f4b2a06d50e92e3ad9",
         "frameW": 1280,
         "frameH": 720
     },
@@ -64,6 +64,12 @@
             ]
         ],
         "action": "DoNothing",
+        "roi": [
+            866,
+            126,
+            319,
+            542
+        ],
         "next": [
             "VF_刷活动关_04"
         ]
@@ -71,12 +77,12 @@
     "VF_刷活动关_05": {
         "action": "Swipe",
         "begin": [
-            1000,
-            600
+            1060,
+            484
         ],
         "end": [
-            280,
-            600
+            1053,
+            348
         ],
         "duration": 900,
         "post_delay": 600,
@@ -275,7 +281,7 @@
     },
     "VF_刷活动关_13_Hit": {
         "recognition": "TemplateMatch",
-        "template": "shyl.png",
+        "template": "sncq.png",
         "threshold": 0.7,
         "action": "Click",
         "next": [
@@ -291,7 +297,7 @@
             "VF_刷活动关_17_Hit"
         ],
         "on_error": [
-            "VF_刷活动关_03"
+            "VF_刷活动关_23"
         ]
     },
     "VF_刷活动关_17_Hit": {
@@ -300,14 +306,70 @@
         "threshold": 0.7,
         "action": "Click",
         "roi": [
-            1015,
-            430,
-            221,
-            99
+            779,
+            290,
+            131,
+            128
         ],
         "next": [
             "VF_刷活动关_17"
         ],
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_刷活动关_23": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_刷活动关_23_Hit"
+        ],
+        "on_error": [
+            "VF_刷活动关_24"
+        ]
+    },
+    "VF_刷活动关_23_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "hd3.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            641,
+            635,
+            198,
+            52
+        ],
+        "next": [
+            "VF_刷活动关_23"
+        ],
+        "max_hit": 2,
+        "rate_limit": 200,
+        "post_delay": 600
+    },
+    "VF_刷活动关_24": {
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "VF_刷活动关_24_Hit"
+        ],
+        "on_error": [
+            "VF_刷活动关_03"
+        ]
+    },
+    "VF_刷活动关_24_Hit": {
+        "recognition": "TemplateMatch",
+        "template": "hd4.png",
+        "threshold": 0.7,
+        "action": "Click",
+        "roi": [
+            1113,
+            108,
+            139,
+            82
+        ],
+        "next": [
+            "VF_刷活动关_24"
+        ],
+        "max_hit": 2,
         "rate_limit": 200,
         "post_delay": 600
     }
