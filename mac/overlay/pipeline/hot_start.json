@@ -1,0 +1,11 @@
+{
+    "VF_启动_热启动_主页": {
+        "doc": "macOS 热启动：游戏已在主页时，等开始界面那步直接认主页收口（模板=主页右下角「任务」按钮）。由 build_ui.py 生成的 _generated_patch.json 把它挂到 VF_启动_12_W.next 上",
+        "recognition": "TemplateMatch",
+        "template": "home_renwu.png",
+        "roi": [1100, 620, 180, 100],
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next": ["VF_启动_End"]
+    }
+}
